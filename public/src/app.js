@@ -1,0 +1,113 @@
+import {$,$$,icon,esc,rememberPage} from './common.js'
+import {home,bindHome,navFooter} from './home.js'
+import {refreshLinks,topic} from './topics.js'
+import {findCase} from './models.js'
+const main=$('#main'),header=$('.head'),menu=$('#menu'),mobile=$('#mobile'),quick=$('.quick'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
+$('#footer').innerHTML=navFooter()
+mobile.innerHTML=`<a href="#home">首页</a>`+$('.main-nav').innerHTML+'<a href="#demo">工具演示</a><a href="#films">演示短片</a><a href="#cases?type=sample">轻量样板</a><a href="#cases?view=refs">作品与来源</a><a href="#delivery?part=booking">申请沟通</a>'
+quick.innerHTML=`<a href="#cases">${icon('grid',17)}看应用</a><a href="#cases?type=own">${icon('layers',17)}自研项目</a><a class="book" href="#diagnosis">试点提纲</a>`
+function toggle(on){menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'关闭导航':'打开导航');mobile.hidden=!on;header.classList.toggle('expanded',on)}
+menu.onclick=()=>toggle(mobile.hidden)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mobile.hidden){toggle(false);menu.focus()}})
+document.addEventListener('focusin',e=>{if(!mobile.hidden&&!header.contains(e.target))toggle(false)})
+window.addEventListener('resize',()=>{if(innerWidth>960)toggle(false)})
+let tick=false,scrollPos=new Map(),pageKey=location.hash||'#home'
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+function scrollState(){
+ tick=false
+ const y=scrollY
+ header.classList.toggle('scrolled',y>28)
+ const media=$('.ice-art')
+ if(media&&!reduced.matches&&innerWidth>700)media.style.setProperty('--depth',Math.min(y,innerHeight)*.16+'px')
+ if(location.hash===pageKey)scrollPos.set(pageKey,y)
+}
+window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(scrollState)}},{passive:true})
+const errorPage=()=>`<section class="wrap section"><h1>没有找到这个页面</h1><p class="lead">可以回到方案库，按企业简称或业务关键词查找。</p><div class="link-group" style="margin-top:28px"><a class="btn" href="#cases">查看方案库</a><a href="#home" class="inline">首页</a></div></section>`
+let request=0,currentTarget
+async function render(restore=false){
+ let id=++request
+ toggle(false)
+ for(const modal of $$('dialog[open]'))modal.close()
+ const [route,query='']=(location.hash.slice(1)||'home').split('?'),p=new URLSearchParams(query)
+ const c=findCase(p.get('case')),type=p.get('type')
+ let urlKey=location.hash||'#home'
+ const pos=restore?scrollPos.get(urlKey):0
+ if(route==='delivery'&&document.body.dataset.page==='delivery'&&$('.delivery')&&topic(route,p)===main.dataset.context){
+   const part=p.get('part')
+   currentTarget=['pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''
+   if(part==='budget')$('.economy').open=true
+   pageKey=urlKey
+   if(pos)window.scrollTo(0,pos)
+   else if(currentTarget)$(currentTarget).scrollIntoView({block:'start'})
+   else window.scrollTo(0,0)
+   scrollState()
+   return
+ }
+ let active=route,title='制造与外贸企业 AI 应用开发',html,bind,scrollTarget
+ if(route==='home'){html=home();bind=bindHome;if(p.get('part')==='work')scrollTarget='#work'}
+ else if(route==='project'){
+  const x=await import('./portfolio.js')
+  ;({html,title,bind}=x.product(p));active='cases?type=own'
+ }else if(route==='services'||route==='about'){
+  const x=await import('./company.js')
+  ;({html,title,bind,scrollTarget}=x.company(route,p))
+ }else if((route==='cases'||route==='demo')&&p.has('case')){
+  if(c){const x=await import('./library.js');html=x.detail(c,route==='demo');bind=()=>x.bindDetail(c);title=c.brand+' · '+c.m.title}
+ }else if(route==='cases'){
+  if(p.get('view')==='refs'||p.get('view')==='methods'||p.has('focus')||['transfer','demo','sample','own','joint'].includes(type)||p.has('industry')&&!type){
+   const x=await import('./research.js')
+   ;({html,title,bind,active,scrollTarget}=x.research(p))
+  }else{const x=await import('./library.js');html=x.library(p);bind=()=>x.bindLibrary(p);title='行业应用案例'}
+  }else if(route==='films'){
+  const x=await import('./films.js')
+  ;({html,title,bind,active}=x.cinema(p))
+ }else if(route==='demo'){
+  const x=await import('./tools.js')
+  ;({html,title,bind}=x.toolPage(p))
+ }else if(route==='delivery'||route==='diagnosis'){
+  const x=await import('./diagnosis.js')
+  ;({html,title,bind,scrollTarget}=x.consult(route,p))
+ }
+ if(id!==request)return
+ for(const v of $$('video',main))v.pause()
+ main.innerHTML=html||errorPage()
+ main.dataset.context=topic(route,p)
+ document.body.dataset.page=route
+ pageKey=urlKey
+ document.title=(html?title:'未找到页面')+' · 国文信息科技'
+ for(const n of $$('.main-nav a,.quick a,#mobile a')){
+  const target=(n.dataset.origin||n.getAttribute('href')).slice(1)
+  if(target===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')
+ }
+ currentTarget=scrollTarget
+ refreshLinks(route,p)
+ bind?.()
+ if(id>1)main.focus({preventScroll:true})
+ if(pos)window.scrollTo(0,pos)
+ else if(scrollTarget&&$(scrollTarget))$(scrollTarget).scrollIntoView({block:'start'})
+ else window.scrollTo(0,0)
+ scrollState()
+}
+let goingBack=false
+window.addEventListener('popstate',e=>{goingBack=!!e.state?.seen})
+window.addEventListener('hashchange',()=>{const restore=goingBack;goingBack=false;render(restore);rememberPage()})
+window.addEventListener('gw-filter',()=>{pageKey=location.hash;scrollPos.set(pageKey,scrollY);const [route,query]=pageKey.slice(1).split('?');refreshLinks(route,new URLSearchParams(query))})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]')
+ if(!header.contains(e.target)||a)toggle(false)
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return
+ if(a.classList.contains('skip')){e.preventDefault();main.focus();return}
+ if(a.classList.contains('book')&&document.body.dataset.page==='diagnosis'){
+  e.preventDefault()
+  const btn=$('[data-view-brief]')
+  if(btn?.disabled){const el=$('#assessment fieldset:not(:has(:checked)) input');el?.focus();el?.closest('fieldset').scrollIntoView({block:'center'})}
+  else btn?.click()
+  return
+ }
+ if(a.getAttribute('href').startsWith('#')){
+   scrollPos.set(location.hash||'#home',scrollY)
+   if(a.hash===location.hash||(a.hash==='#home'&&!location.hash)){e.preventDefault();const behavior=reduced.matches?'instant':'smooth';if(currentTarget==='#budget'&&$('.economy'))$('.economy').open=true;if(currentTarget&&$(currentTarget))$(currentTarget).scrollIntoView({block:'start',behavior});else window.scrollTo({top:0,behavior})}
+ }
+})
+render()
+rememberPage()
