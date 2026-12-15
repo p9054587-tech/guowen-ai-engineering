@@ -29,7 +29,7 @@ for(const type of ['film','screen','workflow','app','editorial']){
    await writeFile(path.join(destination,link+'.js'),'window.gwInstallAsset('+JSON.stringify(link)+',"'+packed+'")\n')
  }
 }
-for(const file of ['assets/brand/guowen-light.svg','field-guide.pdf','company.pdf','company.html',...(await readdir(path.join(root,'public/products'))).filter(f=>/^gw-\d\d\.html$/.test(f)).flatMap(f=>['products/'+f,'examples/'+f])]){
+for(const file of ['assets/brand/guowen-light.svg','field-guide.pdf','company.pdf','company.html',...(await readdir(path.join(root,'public/products'))).filter(f=>/^gw-\d\d\.html$/.test(f)).flatMap(f=>['products/'+f,'examples/'+f,'briefs/'+f.replace(/\.html$/,'.pdf')])]){
  const link='./'+file,packed=(await readFile(path.join(root,'public',file))).toString('base64')
  await writeFile(path.join(destination,link+'.js'),'window.gwInstallAsset('+JSON.stringify(link)+',"'+packed+'")\n')
 }
