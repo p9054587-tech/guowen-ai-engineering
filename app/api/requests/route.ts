@@ -1,9 +1,10 @@
+import {catalog} from '../catalog'
 import {env} from "cloudflare:workers"
 export const dynamic='force-dynamic'
 function reply(status:number,data:Record<string,string>) {
   return Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}})
 }
-const catalog=new Set(["",..."trade,leads,crm,after,shop,production,purchase,quality,maintenance,software,knowledge,assistant,plan,files,workflow,board,finance,contracts,development,brand,visual,movie,voice,integration,training,fde".split(',').map(id=>"job:"+id),..."kuken,fin,amns,inventory,stadler,skyworth,manuals,reviews,invoice,quotation,delivery-note,settlement,handoff".split(',').map(id=>"study:"+id),...Array.from({length:40},(_,i)=>"gw-"+String(i+1).padStart(2,"0"))])
+
 // Private site, write-only. Viewing requests is restricted to Sites' owner console.
 export async function POST(request:Request) {
   const origin=request.headers.get("Origin")

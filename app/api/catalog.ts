@@ -1,0 +1,2 @@
+export const catalog=new Set(["",..."trade,leads,crm,after,shop,production,purchase,quality,maintenance,software,knowledge,assistant,plan,files,workflow,board,finance,contracts,development,brand,visual,movie,voice,integration,training,fde".split(',').map(id=>"job:"+id),..."kuken,fin,amns,inventory,stadler,skyworth,manuals,reviews,invoice,quotation,delivery-note,settlement,handoff".split(',').map(id=>"study:"+id),...Array.from({length:40},(_,i)=>"gw-"+String(i+1).padStart(2,"0"))])
+for(const k of ['data','agents','rag','rpa','gateway']) catalog.add('solution:'+k)

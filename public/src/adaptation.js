@@ -1,3 +1,6 @@
+import {byNeed,byOffer,rangeText,duration} from '../data/offers.js'
+import {topicsForStudy} from './bench-offers.js'
+import {designFlow} from './offer-ui.js'
 import {photos} from '../data/photography.js'
 import {$,$$,label,icon,opt,esc,ext,saveText} from './common.js'
 import {adaptations,studiesOrder} from '../data/adaptations.js'
@@ -29,6 +32,7 @@ function editor(c,x){
  </div></section>`
 }
 export function transferStory(c){
+ const o=byOffer(byNeed(topicsForStudy[c.id]).offer)
  const x=adaptations[c.id],next=studiesOrder[(studiesOrder.indexOf(c.id)+1)%studiesOrder.length]
  return `<article class="case-essay">
   <div class="wrap trail"><a href="#cases?type=transfer">第三方标杆</a><span>${x.category}</span></div>
@@ -47,7 +51,12 @@ export function transferStory(c){
    <div class="link-group"><a class="btn ghost" href="${c.demo}">${c.action}</a><a class="inline" href="#services?job=${x.job}">${serviceBy(x.job).name}</a></div></div>
   </section>
   ${editor(c,x)}
-  <div class="wrap study-end"><div><h2>把问题换成你自己的流程。</h2><p>选择团队情况，生成一份包含资料、责任和验收方法的简报。</p></div><a class="btn accent" href="#diagnosis?focus=${c.id}">按此方向生成简报</a></div>
+  <section class="wrap section study-price"><div class="block-heading"><div>${label('LIGHTWEIGHT PILOT','标杆架构复刻')}<h2>适合您的企业吗？</h2></div><p>从「${x.category}」切入，复用原项目的工作方法。下方是国文的小范围试点建议。原案例的指标只适用于来源所述项目。</p></div>
+ ${designFlow(['脱敏样本',...c.stack,'人工复核与验收'],'轻量化方案架构')}
+ <div class="study-range"><div><h3>${o.name}</h3><p>${o.scope}${o.limit}</p></div>
+ <div><small>单流程试点参考 · 待接口确认</small><h3>${rangeText(o.range)}　/　${duration(o.weeks)}</h3></div></div>
+ <div class="link-group"><a class="btn accent" href="#diagnosis?focus=${c.id}&amp;reply=form">预约同款方案演示与报价</a><a class="inline" href="#diagnosis?focus=${c.id}">按此方向生成初诊方案</a></div>
+ </section>
   <div class="wrap toolbar story-next"><a href="#cases?type=transfer" class="inline">返回第三方标杆</a><a class="inline" href="#cases?focus=${next}">下一篇 · ${adaptations[next].name}</a></div>
  </article>`
 }

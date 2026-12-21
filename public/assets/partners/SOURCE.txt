@@ -1,0 +1,4 @@
+OpenAI, DeepSeek, Claude, Qwen, Volcengine, n8n, Ollama.
+@lobehub/icons-static-svg 1.107.0  https://github.com/lobehub/lobe-icons
+MIT terms in LICENSE.txt. Trademarks belong to their respective owners.
+仅作可选集成技术识别，不表示任何合作、授权或背书。

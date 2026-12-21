@@ -1,10 +1,16 @@
-# 国文信息科技 · 企业 AI 应用与软件定制
+# 国文信息科技 · 企业 AI 工程与 FDE 驻场交付
 
-东莞市国文信息科技有限公司面向制造、外贸与专业服务团队，开发知识库、业务工作台和自动化流程。
+东莞市国文信息科技有限公司为制造、外贸与服务团队开发企业 AI 应用。工程师从一张工单开始，和经办人一起梳理数据、搭建原型，再用留出的样本核对结果和工时。
 
-[企业介绍](public/company.pdf) · [40 套行业应用](docs/applications.md) · [走访与试点手册](public/field-guide.pdf) · [摄影署名](docs/credits.md)
+**[下载互动介绍（含 40 个应用）](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/company.html)** · [企业介绍 PDF](public/company.pdf) · [按业务找案例](docs/applications.md) · [行业应用与试点手册](public/field-guide.pdf)
 
 ![国文信息科技官网首页](docs/home.png)
+
+## 如何使用第 7 版
+
+- **给决策人**　下载六页企业介绍，了解数据接入、业务智能体、知识与文档、流程自动化、私有化部署五类服务的范围与参考预算。
+- **给业务团队**　将互动介绍保存为 HTML 文件并用桌面浏览器打开。可以试用 40 个独立应用，测算适合本企业的场景，再保存初诊单。离线文件不会提交预约。
+- **给技术团队**　本地启动后，在“全球对标研究”查看 40 家组织的公开资料与 8 个重点项目，在“行业案例”查看逐项工作流、九页案例册、交接明细与横竖版演示。
 
 ## 先试一笔
 
@@ -30,11 +36,14 @@ npm run preview
 
 ### 完整开发环境
 
+下面的步骤适用于全新的本地 D1 数据库。已有数据库只应用尚未执行的迁移。
+
 ```sh
 npm run install:ci
 npm run check
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_consultations.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_ai_assessments.sql
 npm start -- --port 8746
 ```
 
@@ -45,7 +54,8 @@ npm start -- --port 8746
 - `public/src/solutions` 定义 40 套业务规则。`public/src/products` 负责批量检查、补正前后对比和交接明细。
 - 修改规则后执行 `node scripts/products.mjs` 重新编译独立程序和样本明细，使用 `node scripts/flows.mjs` 更新流程图。修改演示相关内容时同步更新截图、短片和介绍文件。
 - `node scripts/offline.mjs` 生成离线版。完整保留 `out/离线官网` 文件夹，用浏览器打开其中的 `index.html`。
-- `app/api/requests/route.ts` 和 `drizzle` 提供预约接口与建表文件。公开仓库不含站点项目编号、生产配置、预约记录和走访数据库。
+- `public/data/discovery.js` 和 `public/data/global.js` 分别存放企业研究与第三方对标资料。`public/src/recommend.js` 和 `public/data/offers.js` 负责本地匹配与规则估价。预算只针对首期场景，实际采购条件另行确认。
+- `app/api/assessments/route.ts`、`app/api/requests/route.ts` 和 `drizzle` 提供初诊、预约和建表逻辑。公开仓库不含生产项目编号、访问凭据、真实预约记录和走访数据库。
 
 ## 案例与资料的范围
 

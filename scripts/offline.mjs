@@ -39,7 +39,7 @@ await writeFile(path.join(destination,'使用说明.txt'),[
 '完整解压后，用 Chrome 或 Safari 打开 index.html。请保留整个离线官网文件夹。',
 '打开行业应用可编辑样本、导入文件并保存本机结果。工作流、实拍配图和短片均已内置。公司业务资料和图片原始出处需联网查阅。',
 '离线版提供咨询提纲和试点简报，无法提交预约。只用模拟或脱敏数据。',
-'可单独转发 company.html 或 company.pdf。网页内含三个试用程序。briefs 目录的 PDF 适合手机阅读，案例页另可下载互动版。',
+'可单独转发 company.html 或 company.pdf。网页内含 40 个可试用的程序和单项估价器。briefs 目录的 PDF 适合手机阅读，案例页另可下载互动版。',
 '独立应用以公开业务为研究背景，虚构样本只用于演示。资料与照片署名见“行业应用 → 作品与来源”。'
 ].join('\n'))
 console.log('Portable site at',destination,'bundle bytes',(await stat(path.join(destination,'guowen.js'))).size)

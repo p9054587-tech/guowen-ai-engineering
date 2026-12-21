@@ -1,3 +1,9 @@
+import {bindReading,fit} from './fieldnotes.js'
+import {measure,splitTime} from './metrics.js'
+import {headline} from '../data/editorial.js'
+import {outcome} from '../data/outcomes.js'
+import {profiles} from '../data/discovery.js'
+import {offers} from '../data/offers.js'
 import {$,$$,icon,label,esc,ext,caseUrl,demoUrl,diagUrl,art,shot,saveText,opt,formRows,overlay,money,rememberPage} from './common.js'
 import {projects,matches,findCase} from './models.js'
 import {groups} from '../data/field-guide.js'
@@ -11,7 +17,7 @@ import {pilots} from '../data/pilots.js'
 import {reviewPanel,bindPilot,reviewText} from './pilot.js'
 export function tabs(type){
  return `<nav aria-label="按来源浏览" class="tabs">${[
- ['field','#cases','行业应用','40'],['own','#cases?type=own','自研项目'],['sample','#cases?type=sample','轻量样板'],['transfer','#cases?type=transfer','第三方标杆'],['demo','#cases?type=demo','概念演示'],['refs','#cases?view=refs','作品与来源']
+ ['field','#cases','行业应用','40'],['own','#cases?type=own','自研项目'],['sample','#cases?type=sample','轻量样板'],['transfer','#cases?type=transfer','标杆架构复刻'],['demo','#cases?type=demo','概念演示'],['refs','#cases?view=refs','作品与来源']
  ].map(([k,href,title,n])=>`<a href="${href}"${type===k?' aria-current="page"':''}>${title}${n?'<span> '+n+'</span>':''}</a>`).join('')}</nav>`
 }
 export const selector=(name,text,items,cur,all=true)=>`<label class="filter"><span>${text}</span><select name="${name}" aria-label="${text}">${all?opt('','全部'+text,cur):''}${items.map(([k,n])=>opt(k,n,cur)).join('')}</select></label>`
@@ -21,7 +27,18 @@ export function updateParams(q){
 }
 const tasks=[['','全部任务'],['quote','缩短售前准备'],['docs','找出单据差异'],['knowledge','查资料与选型'],['support','分流售后'],['workflow','协调跨岗任务']]
 function results(p){
- const list=matches(p),rows=p.get('layout')==='list',perPage=6
+ const terms=(p.get('q')||'').trim().toLowerCase().split(/\s+/)
+ const aliases={'报价':'报价 询盘 售前','询价':'报价 询盘','bom':'bom 物料','物料':'bom 物料','物流':'物流 货运 箱单','售后':'售后 工单 答疑','手册':'手册 资料','核对':'核对 比对 差异 校验 核销','图纸':'图纸 版次','rpa':'自动化 rpa'}
+ const basic=new URLSearchParams(p);basic.delete('q')
+ const list=matches(basic).filter(c=>{
+  const {offer,need,unit,before,after}=measure(c),d=profiles[c.id]
+  const result=outcome(c)
+  const words=[...headline(c),result.result,result.body,c.name,c.brand,c.title,c.id,c.city,c.groupName,c.industry,c.m.title,c.m.question,c.m.method,c.output,c.input,c.trial,c.owner,c.fact,unit,offer.name,offer.short,offer.en,need.name,d.profile,d.staff,d.pilot,...d.talks.flatMap(t=>[t.role,t.decision]),...c.m.path].join(' ').toLowerCase()
+  return (!p.get('capability')||offer.id===p.get('capability'))&&terms.every(t=>(Object.hasOwn(aliases,t)?aliases[t]:t).split(' ').some(k=>words.includes(k)))
+ })
+ if(p.get('order')==='time')list.sort((a,b)=>{const x=measure(a),y=measure(b);return (y.before-y.after)-(x.before-x.after)})
+ if(p.get('order')==='price')list.sort((a,b)=>measure(a).offer.range[0]-measure(b).offer.range[0])
+ const rows=p.get('layout')==='list',perPage=6
  const pages=Math.max(1,Math.ceil(list.length/perPage))
  const page=Math.max(1,Math.min(pages,Math.trunc(Number(p.get('page')))||1))
  const slice=rows?list:list.slice((page-1)*perPage,page*perPage)
@@ -30,25 +47,30 @@ function results(p){
  ${list.length?`<div class="case-grid${rows?' list-mode':''}">${slice.map(fieldCard).join('')}</div>${!rows&&pages>1?jump:''}`:`<div class="empty"><h2>没有匹配的应用</h2><p>可以减少一个筛选条件，或用企业简称查找。</p><button class="btn" data-clear>清空条件</button></div>`}`
 }
 export function library(p){
- const open=['city','sector','pain'].some(k=>p.get(k))
- return `<section class="works-catalog"><div class="wrap catalog">
+ const open=['city','sector','pain','capability','order'].some(k=>p.get(k))
+ return `<section class="works-catalog industry-library"><div class="wrap catalog">
  <div class="collection-head">
-   <div>${label('INDUSTRY APPLICATIONS','国文自主开发')}<h1>行业应用案例</h1></div>
-   <div><p>40 家企业的公开业务，40 套可独立运行的应用。<br>打开应用，导入样表，检查每一行结果。</p>
-   <small>企业为研究对象，演示使用虚构数据。</small></div>
+   <div>${label('Case library','行业研究与应用')}<h1>行业落地案例</h1></div>
+   <div><p>40 套可运行的行业应用，9 个标杆架构复刻。<br>用自己的工单量，测算改造值不值得做。</p>
+   <small>企业为公开研究对象。卡片时间为工时假设，详情另列样本实测。</small></div>
  </div>
+ <nav class="kind-bar" aria-label="项目来源"><a href="#cases" aria-current="page">可交互 Demo　40</a><a href="#cases?type=transfer">标杆架构复刻　9</a><button type="button" data-real aria-expanded="false">标注说明</button></nav>
+ <div class="notice-real" hidden>「实战交付」仅用于有验收材料和公开授权的项目。「标杆架构复刻」展示公开案例的轻量化实现。「可交互 Demo」为国文的行业原型。也可查看<a href="#cases?type=own" class="inline">两项内部自研项目</a>，或直接操作下方应用。</div>
  <div class="collection-paths"><button type="button" class="more-paths" aria-expanded="false">其他作品与来源 ${icon('plus',17)}</button>${tabs('field')}<a class="book-pdf" href="./field-guide.pdf" target="_blank" rel="noopener noreferrer">${icon('book',18)}走访手册</a></div>
 
  <form class="filters field-filters" data-open="${open}">${finder(p,'企业、工序或产品')}<button type="button" class="filter-toggle" aria-expanded="${open}">筛选 ${icon(open?'minus':'plus',17)}</button>
  ${selector('city','城市',['东莞','广州','深圳','珠海'].map(x=>[x,x]),p.get('city'))}
  ${selector('sector','行业',Object.entries(groups).map(([k,v])=>[k,v.name]),p.get('sector'))}
  ${selector('pain','任务',tasks.slice(1),p.get('pain'))}
+ ${selector('capability','能力',offers.slice(0,4).map(o=>[o.id,o.short]),p.get('capability'))}
+ ${selector('order','排序',[['','推荐顺序'],['time','假设节时最多'],['price','起步预算最低']],p.get('order'),false)}
  <button type="button" class="clear" data-clear>${icon('reset',16)}清空</button></form>
  <div class="results">${results(p)}</div></div></section>${cta()}`
 }
 export function bindLibrary(p){
  const form=$('.filters'),list=$('.results')
  let layout=p.get('layout')
+ const real=$('[data-real]');real.onclick=()=>{const note=$('.notice-real');note.hidden=!note.hidden;real.setAttribute('aria-expanded',String(!note.hidden))}
  const more=$('.more-paths');more.onclick=()=>{const expanded=more.getAttribute('aria-expanded')==='true';more.setAttribute('aria-expanded',String(!expanded));more.innerHTML='其他作品与来源 '+icon(expanded?'plus':'minus',17)}
  const showFilters=(on)=>{
    form.dataset.open=String(on)
@@ -96,14 +118,14 @@ function panel(c){
  const m=c.m,first=evaluate(m,m.samples[0]),changed=m.fields.filter(f=>m.samples[0][f.key]!==m.samples[1][f.key]).map(f=>f.label).join('、')
  const stepInfo=[c.input,`先整理${m.fields.map(f=>f.label).join('、')}。`,first.issues.join('。')+'。这些问题未解决前，工单保持待补充。',`补齐示例调整了${changed}。${c.review}`,`${c.owner}复查${c.output}、处置依据和备注。演示仅生成本地副本。`]
  return `<div class="procedure">
- <div class="flow-steps" aria-label="五个流程节点">${m.path.map((s,i)=>`<button data-flow="${i}" aria-pressed="${i===2}"><small>${['业务输入','结构化整理','异常判断','人工复核','交付结果'][i]}</small><b>${s}</b></button>`).join('')}</div>
+ <div class="flow-steps" role="group" aria-label="五个流程节点">${m.path.map((s,i)=>`<button data-flow="${i}" aria-pressed="${i===2}"><small>${['业务输入','结构化整理','异常判断','人工复核','交付结果'][i]}</small><b>${s}</b></button>`).join('')}</div>
  <div class="flow-caption" aria-live="polite">${stepInfo.map((s,i)=>`<p data-caption="${i}"${i===2?'':' hidden'}>${esc(s)}</p>`).join('')}</div></div>`
 }
 export function estimate(c){
- const time=[12,26,8,15,25,12,45,9,11,6,20,11,14,11,16,12,10,15,8,9,7,32,12,20,8,40,14,15,30,7,9,10,13,13,16,20,8,9,15,10][c.n-1]
+ const {before,after,count}=measure(c)
  return `<div class="calc" data-calc><h3>这个环节值得做吗？</h3>
  <p>输入自己的工作量，估算每月工时差。初值为演示假设，包含复核时间，不代表企业实测。</p>
- <div class="calc-grid">${[['volume','每月笔数',100],['before','原流程分钟 / 笔',time],['after','试点分钟 / 笔',Math.ceil(time*.7)]].map(([k,n,v])=>`<label>${n}<input name="${k}" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${v}"></label>`).join('')}</div>
+ <div class="calc-grid">${[['volume','每月笔数',count],['before','原流程分钟 / 笔',before],['after','试点分钟 / 笔',after]].map(([k,n,v])=>`<label>${n}<input name="${k}" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${v}"></label>`).join('')}</div>
  <div class="calc-out" role="status"></div><a class="inline cost-forward" href="#delivery?case=${c.id}&part=budget">带入成本测算</a></div>`
 }
 export function bindCalc(){
@@ -112,6 +134,8 @@ export function bindCalc(){
   const inputs=$$('input',root),[count,from,to]=inputs.map(e=>e.valueAsNumber)
   const out=$('.calc-out',root)
   if(inputs.some(el=>!el.value||!el.validity.valid)){out.textContent='请填写 0 到 100,000 之间的整数。';return}
+  const pair=$('.fit-calc .time-pair')
+  if(pair)pair.outerHTML=splitTime(from,to)
   const delta=(from-to)*count/60
   out.innerHTML=`<div class="measure"><span>原流程</span><div><i style="width:${from/Math.max(from,to,1)*100}%"></i></div><b>${money(from*count/60)} h</b></div>
   <div class="measure future"><span>试点假设</span><div><i style="width:${to/Math.max(from,to,1)*100}%"></i></div><b>${money(to*count/60)} h</b></div>
@@ -132,21 +156,21 @@ export function detail(c,solo=false){
  <div class="case-continue"><a class="inline" href="${diagUrl(c.id)}">以${c.output}为试点</a><a class="inline" href="#delivery?case=${c.id}&part=budget">测算投入与工时</a></div></div>`
  const nav=`<div class="wrap nav-split case-next"><a href="${route(prev.id)}"><small>上一个案例</small><b>${prev.brand}</b></a><a class="inline" href="${esc(back(c))}" data-back>返回应用案例</a><a href="${route(next.id)}"><small>下一个案例</small><b>${next.brand}</b></a></div>`
  if(solo)return common+nav
- return showcase(c,back(c))+`<div class="wrap method-panel">${panel(c)}</div>`+common+`<div class="wrap">
+ return showcase(c,back(c))+fit(c,estimate(c))+`<details class="wrap pilot-fold try-fold"><summary><span>亲手试一笔业务</span><span>逐步核对、修改和导出 ${icon('plus',22)}</span></summary><div class="wrap method-panel">${panel(c)}</div>`+common+`</details><div class="wrap">
   <details class="pilot-fold"><summary><span>在自己的企业试用</span><span>试点步骤、工时与验收 ${icon('plus',22)}</span></summary>
   <section class="section"><div class="heading"><div>${label('PILOT','试点与验收')}<h2>用同一批旧单做对照。</h2></div><a class="inline" href="${diagUrl(c.id)}">按此场景生成诊断简报</a></div>
    <div class="case-plan"><div class="case-sop">
    <div><span>0–24 h</span><h3>跟岗，记录基线</h3><p>${c.question} 请${c.owner}共同选出${c.sample}，留出未参与配置的样本。</p></div>
    <div><span>24–48 h</span><h3>在副本上跑通业务</h3><p>${c.trial}。先用${read}，所有处理都在副本上进行。</p></div>
    <div><span>48–72 h</span><h3>共同验收，再决定是否接入</h3><p>${m.test}</p><p>回退办法　${revert}</p></div>
-   </div>${estimate(c)}</div>
+   </div></div>
    ${reviewPanel(c)}
    <div class="handoff"><span>建议交接</span><b>${c.output}、${m.path[2]}的规则表、异常处理说明与复测记录</b><p>由${c.owner}核准。${groups[c.group].method}可在试点验证后接入，当前演示采用本地确定性规则。</p></div>
   </section></details>
-  <section class="section"><div class="heading"><div>${label('ARTIFACTS','演示资料')}<h2>带去现场的两张图</h2></div><button class="btn ghost thin" data-plan>${icon('save')}下载试点说明</button></div>${gallery(c)}<div class="film-access"><a class="inline" href="#films?case=${c.id}">在短片库查看横竖版</a><button class="btn ghost thin" data-watch-movie>${icon('play',15)}播放操作短片</button></div>${material(c)}</section></div>`+nav+cta(c.id)
+  <details class="pilot-fold media-fold"><summary><span>查看演示资料</span><span>截图、流程图与行业摄影 ${icon('plus',22)}</span></summary><section class="section"><div class="heading"><div>${label('ARTIFACTS','演示资料')}<h2>带去现场的两张图</h2></div><button class="btn ghost thin" data-plan>${icon('save')}下载试点说明</button></div>${gallery(c)}<div class="film-access"><a class="inline" href="#films?case=${c.id}">在短片库查看横竖版</a><button class="btn ghost thin" data-watch-movie>${icon('play',15)}播放操作短片</button></div>${material(c)}</section></details></div>`+nav+cta(c.id)
 }
 export function bindDetail(c){
- bindBench(c);bindCalc();bindPilot(c)
+ bindReading(c);bindBench(c);bindCalc();bindPilot(c)
  const take=$('[data-sendable]')
  if(take)take.onclick=async()=>{
    const note=$('[data-saved]')
@@ -162,10 +186,10 @@ export function bindDetail(c){
  if(forward)forward.addEventListener('click',e=>{
    const inputs=$$('[data-calc] input'),bad=inputs.find(f=>!f.value||!f.validity.valid)
    if(bad){e.preventDefault();bad.focus();return}
-   carryEstimate(c.id,Object.fromEntries(inputs.map(f=>[f.name,f.valueAsNumber])))
+   carryEstimate(c.id,{...Object.fromEntries(inputs.map(f=>[f.name,f.valueAsNumber])),setup:measure(c).offer.range[0]*10000})
  })
  const go=$('[data-to-work]')
- if(go)go.onclick=()=>{const area=$('#received');area.tabIndex=-1;area.focus({preventScroll:true});area.scrollIntoView({block:'start'})}
+ if(go)go.onclick=()=>{const area=$('#received');$('.try-fold').open=true;area.tabIndex=-1;area.focus({preventScroll:true});area.scrollIntoView({block:'start'})}
  $('[data-movie]').onclick=()=>openMovie(c)
  $$('[data-flow]').forEach(el=>el.onclick=()=>{
    $$('[data-flow]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)))

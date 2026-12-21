@@ -51,14 +51,14 @@ export const evidence = {
     }
   },
   "gw-06": {
-    "fact": "沃克尔将音叉密度计和管道式、侧装式等差压密度计分列在同一产品系列，选型前需要澄清测量工况。",
-    "source": "https://vccker.com/Product/599625.html",
-    "sourceLabel": "沃克尔 · 密度浓度仪表系列",
+    "fact": "沃克尔介绍了在线密度计的探头安装条件。选型还需确认测量介质、量程与现场工况。",
+    "source": "https://vccker.com/about",
+    "sourceLabel": "沃克尔 · 公司与仪表系列",
     "status": "公开索引",
-    "access": "产品页已按公开目录核对，部分网络可能无法直达。管段方向是本例的模拟约束。",
+    "access": "原站可能限制访问，可核对厂家产品图文。垂直管段为本次模拟的筛选条件。",
     "gallery": {
-      "href": "https://vccker.com/ProductDetail/10050496.html",
-      "text": "沃克尔 · 管道式差压密度计图文"
+      "href": "https://cn.made-in-china.com/gongying/pinky26-MoQmOSAdrcrZ.html",
+      "text": "沃克尔 · 在线密度计产品图文"
     }
   },
   "gw-07": {
@@ -186,13 +186,13 @@ export const evidence = {
   },
   "gw-19": {
     "fact": "总品电子以美意诚（原扫码哥）展示扫描枪等产品，设有扫描枪、条码打印机和盘点机技术中心。",
-    "source": "https://saomage.com/",
-    "sourceLabel": "美意诚 · 扫描枪产品与技术支持",
+    "source": "http://www.saomage.com/h-col-112.html",
+    "sourceLabel": "总品电子 · 扫描枪技术中心",
     "status": "公开索引",
     "access": "原品牌名称按企业公开页面保留。可从公开索引核对产品与售后分类，原站可能出现加载验证。",
     "gallery": {
-      "href": "https://www.saomage.com/h-nr.html",
-      "text": "总品电子 · 品牌更名公告和技术支持目录"
+      "href": "http://www.saomage.com/",
+      "text": "总品电子 · 首页热销产品中的 H018 无线扫描枪"
     }
   },
   "gw-20": {
@@ -308,14 +308,14 @@ export const evidence = {
   },
   "gw-31": {
     "fact": "翼海提供到港和到门服务，业务范围包括出口报关、进口清关与拖车派送。",
-    "source": "https://asealogistics.com/",
-    "sourceLabel": "翼海国际 · 服务与业务范围",
+    "source": "https://sw.gz.gov.cn/ztzl/spjck/myfzxxpt/gjhydlqyba/content/post_2439120.html",
+    "sourceLabel": "广州市商务局 · 2015 年第三季度备案表",
     "status": "公开索引",
     "gallery": {
-      "href": "https://www.asealogistics.com/userlist/yihai/text-45853.html",
-      "text": "ASEA Logistics · 广州翼海英文公司介绍"
+      "href": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10112115.html",
+      "text": "广州市港务局 · 南沙港区靠泊实景，行业参考"
     },
-    "access": "公开索引可核对到港、到门和清关服务，企业站部分地区可能限制访问。"
+    "access": "业务信息来自企业原站公开索引。原站直连受限，市商务局备案表只佐证主体，南沙港为行业图文。"
   },
   "gw-32": {
     "fact": "力坚的环境试验箱目录中，LJ-225A 对应带触摸控制的可编程恒温恒湿试验箱。",
@@ -380,13 +380,14 @@ export const evidence = {
   },
   "gw-38": {
     "fact": "检测中心的下载园地将砂浆委托单、建筑保温砂浆和混凝土委托单分列展示。",
-    "source": "https://www.dgjzjc.com.cn/download/",
-    "sourceLabel": "东莞市建设工程检测中心 · 下载园地",
-    "status": "官网核验",
+    "source": "https://nr.dg.gov.cn/zfxxgkml/ywgz/chgz/content/post_4567915.html",
+    "sourceLabel": "东莞市自然资源局 · 2026 年 8 月公示",
+    "status": "公开索引",
     "gallery": {
-      "href": "https://www.dgjzjc.com.cn/",
-      "text": "东莞检测中心官网标注为“检测中心大楼”的照片"
-    }
+      "href": "https://www.dgrca.org/xiehuidongtai/2896.html",
+      "text": "东莞市预拌混凝土协会 · 检测中心现场观摩图集"
+    },
+    "access": "业务信息来自企业原站公开索引。原站直连受限，市自然资源局公示只佐证主体，现场图文见协会活动记录。"
   },
   "gw-39": {
     "fact": "视声的 KNX 技术培训涵盖总线设备、ETS 软件操作和工程案例，课程结合理论与实操。",

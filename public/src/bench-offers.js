@@ -1,0 +1,1 @@
+export const topicsForStudy={kuken:'knowledge',manuals:'knowledge',reviews:'review',inventory:'islands',handoff:'workflow','delivery-note':'entry',quotation:'quote',settlement:'ledger',invoice:'entry',amns:'entry',fin:'support',stadler:'review',skyworth:'ledger'}

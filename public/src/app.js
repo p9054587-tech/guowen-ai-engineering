@@ -4,8 +4,8 @@ import {refreshLinks,topic} from './topics.js'
 import {findCase} from './models.js'
 const main=$('#main'),header=$('.head'),menu=$('#menu'),mobile=$('#mobile'),quick=$('.quick'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
 $('#footer').innerHTML=navFooter()
-mobile.innerHTML=`<a href="#home">首页</a>`+$('.main-nav').innerHTML+'<a href="#demo">工具演示</a><a href="#films">演示短片</a><a href="#cases?type=sample">轻量样板</a><a href="#cases?view=refs">作品与来源</a><a href="#delivery?part=booking">申请沟通</a>'
-quick.innerHTML=`<a href="#cases">${icon('grid',17)}看应用</a><a href="#cases?type=own">${icon('layers',17)}自研项目</a><a class="book" href="#diagnosis">试点提纲</a>`
+mobile.innerHTML=$('.main-nav').innerHTML+'<a href="#demo">工具演示</a><a href="#films">演示短片</a><a href="#cases?type=sample">轻量样板</a><a href="#cases?view=refs">作品与来源</a><a href="#delivery?part=booking">申请沟通</a>'
+quick.innerHTML=`<a href="#cases">${icon('grid',17)}行业案例</a><a href="#cases?type=own">${icon('layers',17)}自研项目</a><a class="book" href="#diagnosis">免费初诊</a>`
 function toggle(on){menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'关闭导航':'打开导航');mobile.hidden=!on;header.classList.toggle('expanded',on)}
 menu.onclick=()=>toggle(mobile.hidden)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mobile.hidden){toggle(false);menu.focus()}})
@@ -23,7 +23,7 @@ function scrollState(){
 }
 window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(scrollState)}},{passive:true})
 const errorPage=()=>`<section class="wrap section"><h1>没有找到这个页面</h1><p class="lead">可以回到方案库，按企业简称或业务关键词查找。</p><div class="link-group" style="margin-top:28px"><a class="btn" href="#cases">查看方案库</a><a href="#home" class="inline">首页</a></div></section>`
-let request=0,currentTarget
+let request=0,currentTarget,disconnect
 async function render(restore=false){
  let id=++request
  toggle(false)
@@ -43,11 +43,17 @@ async function render(restore=false){
    scrollState()
    return
  }
- let active=route,title='制造与外贸企业 AI 应用开发',html,bind,scrollTarget
+ let active=route,title='企业 AI 工程与 FDE 驻场交付',html,bind,scrollTarget
  if(route==='home'){html=home();bind=bindHome;if(p.get('part')==='work')scrollTarget='#work'}
- else if(route==='project'){
+ else if(route==='solutions'){
+  const x=await import('./offer-ui.js')
+  ;({html,title,bind}=x.solutions(p))
+ }else if(route==='benchmarks'){
+  const x=await import('./benchmarks.js')
+  ;({html,title,bind,scrollTarget}=x.benchmarks(p))
+ }else if(route==='project'){
   const x=await import('./portfolio.js')
-  ;({html,title,bind}=x.product(p));active='cases?type=own'
+  ;({html,title,bind}=x.product(p));active='cases'
  }else if(route==='services'||route==='about'){
   const x=await import('./company.js')
   ;({html,title,bind,scrollTarget}=x.company(route,p))
@@ -64,13 +70,19 @@ async function render(restore=false){
  }else if(route==='demo'){
   const x=await import('./tools.js')
   ;({html,title,bind}=x.toolPage(p))
- }else if(route==='delivery'||route==='diagnosis'){
+ }else if(route==='diagnosis'){
+  const x=await import('./assessment.js')
+  ;({html,title,bind}=x.assessment(p,restore))
+ }else if(route==='delivery'){
   const x=await import('./diagnosis.js')
   ;({html,title,bind,scrollTarget}=x.consult(route,p))
  }
  if(id!==request)return
  for(const v of $$('video',main))v.pause()
+ if(typeof disconnect==='function')disconnect()
  main.innerHTML=html||errorPage()
+ if(active?.startsWith('cases?'))active='cases'
+ if(route==='services')active='solutions'
  main.dataset.context=topic(route,p)
  document.body.dataset.page=route
  pageKey=urlKey
@@ -81,7 +93,14 @@ async function render(restore=false){
  }
  currentTarget=scrollTarget
  refreshLinks(route,p)
- bind?.()
+ const direct=route==='cases'&&c&&$('.try-fold',main)
+ const mid=$('.quick a:nth-child(2)')
+ if(!mid.dataset.initial)mid.dataset.initial=mid.innerHTML
+ mid.innerHTML=direct?icon('play',16)+'试用样本':mid.dataset.initial
+ mid.href=direct?'#demo?case='+c.id:'#cases?type=own'
+ mid.onclick=direct?e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();$('[data-chapter="try-one"]').click()}}:null
+ if(direct)$('.quick .book').textContent='测算同款'
+ disconnect=bind?.()
  if(id>1)main.focus({preventScroll:true})
  if(pos)window.scrollTo(0,pos)
  else if(scrollTarget&&$(scrollTarget))$(scrollTarget).scrollIntoView({block:'start'})
@@ -97,12 +116,8 @@ document.addEventListener('click',e=>{
  if(!header.contains(e.target)||a)toggle(false)
  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return
  if(a.classList.contains('skip')){e.preventDefault();main.focus();return}
- if(a.classList.contains('book')&&document.body.dataset.page==='diagnosis'){
-  e.preventDefault()
-  const btn=$('[data-view-brief]')
-  if(btn?.disabled){const el=$('#assessment fieldset:not(:has(:checked)) input');el?.focus();el?.closest('fieldset').scrollIntoView({block:'center'})}
-  else btn?.click()
-  return
+ if(document.body.dataset.page==='diagnosis'&&a.classList.contains('nav-cta')&&$('.callback')){
+  e.preventDefault();$('.callback').scrollIntoView({block:'start'});return
  }
  if(a.getAttribute('href').startsWith('#')){
    scrollPos.set(location.hash||'#home',scrollY)

@@ -5,6 +5,7 @@ import {studies} from '../data/studies.js'
 import {scales,pains,sectors,diagnose} from '../data/rules.js'
 import {createState,currentRef,contextText,profile,outlineHTML,outlineText,bindOutline} from './lead.js'
 import {specialize,refreshLinks} from './topics.js'
+import {deliveryContact} from './assessment.js'
 import {budget,bindBudget} from './budget.js'
 const selections=new Map()
 const fieldNames={industry:'所属行业',scale:'团队规模',pain:'最想解决的环节'}
@@ -218,7 +219,7 @@ function requestList(state){
  const x=currentRef(state)
  return ['国文信息科技　/　单流程试点沟通清单',x?contextText(x):'请先选择一个岗位和一条流程','',...meeting.map(v=>v.join('　')),'','请准备',...(x?x.materials:['脱敏样本、人工结果和代表性的异常记录']),'',...(x?['交付目标　'+x.output,'验收口径　'+x.metric,'人工把关　'+x.guard,'']:[]),'阶段安排（建议，待双方确认）',...days.map(([h,t,s,d],i)=>[h+'　'+t,commitment[i][0],s,'拟交付　'+d,'签收　'+commitment[i][1]].join('\n')),'',...procurement.map(x=>x.join('\n')),'',outlineText(state),'','起算前确认范围、样本和验收人。此清单不构成报价、工期或上线承诺。'].join('\n')
 }
-function delivery(state,open){
+function delivery(state,open,contact){
  const x=currentRef(state),route=part=>specialize('#delivery?part='+part,x?.ref)
  return `<div class="wrap delivery"><div class="page-head intro-head"><div>${label('DELIVERY','前沿部署工程')}<h1>交付与合作</h1></div>
  <p>FDE 工程师跟一线同事一起做一笔业务。每一步都说清谁提供资料、谁核准结果、出了问题怎样退回。</p></div>
@@ -238,7 +239,7 @@ function delivery(state,open){
  <div class="day-grid">${cooperation.map(([t,k,s])=>`<article><small>${k}</small><h3>${t}</h3><p>${s}</p></article>`).join('')}</div></section>
  ${budget(state,open)}
  <section class="section guarantee purchase"><div>${label('PURCHASING','采购前核对')}<h2>费用、签收与退出</h2><p>在首轮讨论里确认要谁参与、双方各自投入什么，以及试点结束后保留哪些成果。</p><button class="inline" data-procurement>下载试点沟通清单</button></div><div class="data-list">${procurement.map(v=>row(...v)).join('')}</div></section>
- ${booking(state,true)}</div>`
+ ${contact.html}</div>`
 }
 export function consult(route,p){
  const ref=createState(p),id=ref.source
@@ -248,10 +249,10 @@ export function consult(route,p){
    selections.set(id,state)
    return {html:assessment(state),title:'试点简报',bind:()=>bindAssessment(state)}
  }
- const part=p.get('part')
+ const part=p.get('part'),contact=deliveryContact(p)
  const bind=()=>{
-   bindBooking(state,true);bindBudget(state)
+   contact.bind();bindBudget(state)
    for(const b of $$('[data-procurement]'))b.onclick=()=>saveText('国文信息科技-试点沟通清单.txt',requestList(state))
  }
- return {html:delivery(state,part==='budget'),title:'交付与合作',bind,scrollTarget:['pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''}
+ return {html:delivery(state,part==='budget',contact),title:'交付与合作',bind,scrollTarget:['pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''}
 }

@@ -23,7 +23,7 @@ export function workbench(c){
  const m=c.m
  return `<section class="bench ${c.type}" aria-label="${m.title}交互原型" data-bench="${c.id}">
   <div class="bench-header"><div><img width="30" height="30" src="./assets/mark.svg" alt=""><h2>${m.title}</h2><span>模拟工作台</span></div>
-   <div class="segmented" aria-label="切换演示数据">${sampleNames.map((s,i)=>`<button data-sample="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div></div>
+   <div class="segmented" role="group" aria-label="切换演示数据">${sampleNames.map((s,i)=>`<button data-sample="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div></div>
   <div class="mobile-bench"><span role="status"></span><button data-jump="input">返回修改</button><button data-jump="output">查看结果</button></div><div class="workspace">
    <div class="edit-pane"><div class="pane-title"><h3>${c.type==='lookup'?'检索条件':c.type==='compare'?'原始记录':'业务输入'}</h3><button class="small-button" data-reset>${icon('reset',15)}重置</button></div>
    <div class="edit-grid">${m.fields.map(f=>inputField(f,f.start)).join('')}</div>

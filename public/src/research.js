@@ -15,10 +15,10 @@ import {adaptations,studiesOrder} from '../data/adaptations.js'
 import {transferStory,bindTransfer} from './adaptation.js'
 import {portfolioCard} from './portfolio.js'
 import {showReplay} from './workbench.js'
-const types={sample:'轻量样板',transfer:'第三方标杆',demo:'概念演示',own:'自研项目',refs:'作品与来源'}
+const types={sample:'轻量样板',transfer:'标杆架构复刻',demo:'概念演示',own:'自研项目',refs:'作品与来源'}
 const copy={
  sample:['SMALL BUSINESS','中小企业轻量样板','用旧单验证一项工作。用时和业务量均为示例假设，效果待实测。'],
- transfer:['CASE RESEARCH','全球标杆拆解','沿着原始出处，拆解 9 个第三方项目。看看小团队能从哪一步开始试。'],
+ transfer:['CASE RESEARCH','标杆架构复刻','9 个第三方项目的指标归原披露方。国文独立制作轻量版，复现关键流程，使用模拟数据。'],
  demo:['CONCEPT','概念演示','用一张模拟工单尝试分派、接收与退回。修改只在当前页面有效。'],
  own:['IN-HOUSE','国文的自研项目','下面两个项目源自国文内部工作。演示保留可运行的业务逻辑，所有输入均换为虚构样本。'],
  refs:['REFERENCE LIBRARY','作品与来源','从真实产品、创意作品和工程实践中学到的做法。下列外部作品归原作者或所属团队所有。'],

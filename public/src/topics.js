@@ -1,3 +1,4 @@
+import {byOffer} from '../data/offers.js'
 // A route may contribute one known public reference. Never forward raw search terms or product input.
 import {findCase} from './models.js'
 import {serviceBy} from '../data/services.js'
@@ -9,6 +10,7 @@ export function topic(route,p){
  const c=findCase(p.get('case'))
  if(route==='films')return 'case='+(c?.id||'gw-01')
  if(c&&['cases','demo','delivery','diagnosis'].includes(route))return 'case='+c.id
+ if(['solutions','diagnosis','delivery'].includes(route)&&byOffer(p.get('solution')))return 'solution='+p.get('solution')
  const focus=p.get('focus')
  if(['cases','delivery','diagnosis'].includes(route)&&entry(studyJobs,focus))return 'focus='+focus
  const job=route==='demo'?entry(toolJobs,p.get('tool')):route==='project'?entry(own,p.get('name')):['services','delivery','diagnosis'].includes(route)?serviceBy(p.get('job'))?.id:''
@@ -18,7 +20,7 @@ export function specialize(link,ref){
  if(!ref)return link
  const [path,query='']=link.split('?')
  const parts=new URLSearchParams(query)
- if(['focus','job','case'].some(k=>parts.has(k)))return link
+ if(['focus','job','case','solution'].some(k=>parts.has(k)))return link
  return path+(query?'?'+query+'&':'?')+ref
 }
 export function refreshLinks(route,p,ref=topic(route,p)){
@@ -29,7 +31,7 @@ export function refreshLinks(route,p,ref=topic(route,p)){
    a.setAttribute('href',specialize(raw,ref))
  })
  const bar=document.querySelector('.quick .book')
- bar.textContent=route==='diagnosis'?'看提纲':'试点提纲'
+ bar.textContent='免费初诊'
  if(route==='diagnosis')bar.href=location.hash||'#diagnosis'
 }
 

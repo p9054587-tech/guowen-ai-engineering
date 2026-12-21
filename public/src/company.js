@@ -103,11 +103,11 @@ function about(){
    </div>
   </div>
   <div class="brief-strip"><div id="intro" class="section wrap introduction">
-   <div class="intro-page"><img class="intro-top" src="./assets/brand/guowen-light.svg" alt="国文信息科技 · GUOWEN TECH"><img class="intro-g" src="./assets/brand/symbol.svg" alt=""><span>为企业定制<br>AI 应用与软件</span></div>
+   <div class="intro-page"><img class="intro-top" src="./assets/brand/guowen-light.svg" alt="国文信息科技 · GUOWEN TECH"><img class="intro-g" src="./assets/brand/symbol.svg" alt=""><span>重新构建<br>企业的工作方式</span></div>
    <div>${label('COMPANY PROFILE','公司介绍')}<h2>把公司介绍转给同事。</h2>
-    <p>六页 PDF 适合在手机上阅读。想一起试用图纸版次、物料变更和器材核销，可以转发独立网页，下载后用浏览器打开即可。</p>
+    <p>六页 PDF 适合手机阅读。独立网页内置 40 个应用、六个案例的模拟访谈和单项估价器。下载后用浏览器打开，可以离线试用。</p>
     <div class="intro-take"><a href="./company.pdf" download="国文信息科技-企业介绍.pdf"><b>下载介绍 PDF</b><span>六页 · 公司、应用与合作流程</span>${icon('save',18)}</a>
-     <a href="./company.html" download="国文信息科技-企业介绍.html"><b>下载独立网页</b><span>含三个可离线运行的应用</span>${icon('save',18)}</a></div>
+     <a href="./company.html" download="国文信息科技-企业介绍.html"><b>下载独立网页</b><span>含 40 个应用与离线估价器</span>${icon('save',18)}</a></div>
     <div class="link-group"><a class="inline" href="./company.html" target="_blank" rel="noopener noreferrer">预览独立网页</a><a class="inline" href="#delivery?part=booking">复制咨询提纲</a></div>
    </div></div></div>
  </article>${cta()}`

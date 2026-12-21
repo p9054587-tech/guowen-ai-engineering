@@ -68,3 +68,7 @@
 | [用于材料拉伸试验的实验设备](../public/assets/industry/testing.webp) | [Machine traction gunt wp300.jpg](https://commons.wikimedia.org/wiki/File:Machine_traction_gunt_wp300.jpg) | Cdang | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Node-RED 流程节点与连线示例](../public/assets/industry/node-red.webp) | [Node-RED Example.png](https://commons.wikimedia.org/wiki/File:Node-RED_Example.png) | 1-Byte | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [KNIME 读取 CSV、Excel、SQLite、图像和 JSON 的数据节点](../public/assets/industry/knime.webp) | [Knime data access.png](https://commons.wikimedia.org/wiki/File:Knime_data_access.png) | KNIME 官网来源。截图作者未署名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## 技术图标
+
+首页的部分技术图标来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)，见[图标清单与版本](../public/assets/partners/SOURCE.txt)和[许可原文](../public/assets/partners/LICENSE.txt)。商标归其各自的权利人所有。展示可评估的集成方向不代表合作或背书。
