@@ -6,7 +6,7 @@ import {scales} from '../../../public/data/rules.js'
 import {refinePlan} from '../../../public/data/pilot-scope.js'
 import {catalog} from '../catalog'
 export const dynamic='force-dynamic'
-type Input = {industry:keyof typeof industries,scale:keyof typeof scales,systems:(keyof typeof systems)[],issues:string[],caseId:string}
+type Input = {industry:keyof typeof industries,scale:keyof typeof scales,systems:(keyof typeof systems)[],issues:string[],caseId:string,compact?:boolean}
 const roles:Record<string,string>={
  data:'数据工程师、全栈工程师',agents:'智能体工程师、业务系统集成工程师',rag:'文档检索与 RAG 工程师',rpa:'RPA 工程师',gateway:'模型部署工程师、运维工程师'
 }
@@ -19,6 +19,7 @@ const own=(obj:object,k:unknown)=>typeof k==='string'&&Object.prototype.hasOwnPr
 function validProfile(x:Input){
  return x&&own(industries,x.industry)&&own(scales,x.scale)&&typeof x.caseId==='string'&&catalog.has(x.caseId)
   &&arrayOf(x.systems,Object.keys(systems).length,k=>own(systems,k))&&!(x.systems.includes('none')&&x.systems.length>1)
+  &&(x.compact===undefined||typeof x.compact==='boolean')
   &&arrayOf(x.issues,3,k=>Boolean(byNeed(k)))
 }
 // Profiles are structured selections only. No arbitrary notes, browser ID, IP,
@@ -38,7 +39,7 @@ export async function POST(req:Request){
   const {product,first,amount,weeks}=plan
   const pilot=refinePlan(plan,x)
   const db=env.DB,id=f.intake
-  const profile=JSON.stringify([x.industry,x.scale,x.systems,x.issues,x.caseId])
+  const profile=JSON.stringify([x.industry,x.scale,x.systems,x.issues,x.caseId,...(plan.narrow?['compact']:[])])
   const {names,priorities,specialties,memo}=inquirySummary(x,plan,pilot,roles)
   const upsert=db.prepare('INSERT INTO ai_assessments (intake_id,profile,segment,size_band,current_systems,priorities,origin,module,budget_min_rmb,budget_max_rmb,weeks_min,weeks_max,engineer_roles,vendor_brief) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(intake_id) DO NOTHING').bind(id,profile,industries[x.industry],scales[x.scale].label,names,priorities,x.caseId,product.name,amount[0]*10000,amount[1]*10000,weeks[0],weeks[1],specialties,memo)
   const conflict=()=>reply(409,{error:'选项已经更新，请重新生成或预约。'})

@@ -1,3 +1,4 @@
+import {workTitle} from './studio/page.js'
 import {reading} from './fieldnotes.js'
 import {impactCard} from './metrics.js'
 import {esc,icon,caseUrl,demoUrl,diagUrl,label,ext} from './common.js'
@@ -30,17 +31,14 @@ export function showcase(c,back){
  const {m,id}=c,s=edition(c),x=outcome(c),run=sampleBatch(c),document=manifest(c,run),photo=photos[id]
  const contact=diagUrl(id)
  return `<section class="wrap">
-  <div class="trail"><a href="${esc(back)}" data-back>返回应用案例</a><span>${c.city} · ${c.industry}</span><span>行业应用 · 虚构样本</span></div>
-  <header class="case-top feature">
-   <div class="feature-copy">
-    ${label('GUOWEN TECH','可交互 Demo')}
-    <h1 class="edition-title">${headline(c).map(t=>`<span>${esc(t)}</span>`).join('')}</h1>
-    <p>${s.story}</p>
-    <div class="link-group">${tryLink(c,'btn accent','打开应用')}<button class="btn ghost" data-movie>${icon('play',15)}24 秒演示</button></div>
-    <div class="feature-desc"><b>${m.title}</b><p>研究对象　${c.name}<br>公开业务研究，虚构样本。未接入该企业系统。</p></div>
-   </div>
-   <figure><button data-zoom="./assets/${photo.file}" class="see-photo" aria-label="放大行业照片 · ${esc(photo.caption)}"><img fetchpriority="high" src="./assets/${photo.file}" style="${framingStyle(c)}" alt="${esc(photo.caption)} · 行业实拍" width="960" height="860"></button><figcaption>行业实拍　/　${esc(photo.caption)} ${icon('zoom',17)}</figcaption></figure>
-  </header>
+  ${workTitle(c,back)}
+  <section class="companion" id="business-app"><div>
+    ${label('02   /   WORKFLOW','配套行业应用')}
+    <h2 class="edition-title">${headline(c).map(t=>`<span>${esc(t)}</span>`).join('')}</h2>
+    <p>${s.story}</p><strong>${esc(m.title)}　·　${esc(c.output)}</strong>
+    <div class="link-group">${tryLink(c,'btn accent','打开业务程序')}<button class="btn ghost" data-movie>${icon('play',15)}24 秒演示</button></div>
+    <small>公开业务研究，虚构样本。未接入该企业系统。</small>
+  </div><figure><button data-zoom="./assets/${photo.file}" class="see-photo" aria-label="放大行业照片 · ${esc(photo.caption)}"><img fetchpriority="high" src="./assets/${photo.file}" style="${framingStyle(c)}" alt="${esc(photo.caption)} · 行业实拍" width="960" height="860"></button><figcaption>行业实拍　/　${esc(photo.caption)} ${icon('zoom',17)}</figcaption></figure></section>
   ${reading(c)}
  </section>
  <section class="deliverable" id="results">
@@ -58,8 +56,8 @@ export function showcase(c,back){
    </div>
   </div>
   <div class="wrap take-copy">
-    <div><b>发给同事一起看</b><p>九页简报适合手机阅读。互动版里可以改样本、看交接明细，也可以用自己的工时估算收益。</p></div>
-    <div><div class="share-options"><a class="btn dark" href="./briefs/${id}.pdf" download="国文信息科技-${c.brand}业务研究-${m.title}.pdf" data-case-pdf>${icon('save',18)}手机阅读版 PDF</a><button type="button" class="inline" data-sendable>下载互动版</button></div><p data-saved role="status"></p></div>
+    <div><b>发给同事一起看</b><p>手机简报讲解配套流程。互动版把两件作品、样本、岗位访谈和两张验收表装进一个网页，下载后可以离线操作。</p></div>
+    <div><div class="share-options"><a class="btn dark" href="./briefs/${id}.pdf" download="国文信息科技-${c.brand}业务研究-${m.title}.pdf" data-case-pdf>${icon('save',18)}手机阅读版 PDF</a><button type="button" class="inline" data-sendable>下载互动版案例</button></div><p data-saved role="status"></p></div>
   </div>
   <div class="wrap proof-use">
     <div><b>换一个条件验证</b><p>${x.tryIt}</p></div>

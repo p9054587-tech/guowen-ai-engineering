@@ -1,8 +1,98 @@
-# 40 套行业应用
+# 国文信息科技 · 15 个专题与 40 个案例
 
-每份九页案例册包含业务背景、模拟访谈、流程图、操作示例和试点验收口径。点击「程序」下载独立 HTML，保存后用浏览器打开。每个应用提供五条虚构样本，支持导入 Excel、人工复核和导出交接明细。
+[按专题找](#行业专题) · [三维模型](#三维模型) · [工程图台](#工程图台) · [服务网站](#服务网站) · [业务工具](#业务工具) · [配套程序与样表](#配套程序与样表)
 
-企业名称仅标明公开业务研究对象。程序由国文独立开发，未接入这些企业的系统。照片用于说明相关产品或工序。
+在浏览器里打开下载的 HTML 就可以动手试。想先看一遍操作，可以选 66 秒短片。每份 12 页案例册还列出岗位分工、处理流程与试点验收方法。
+
+例如，展会撤场后少了一台原机，清点时总数却没变。先在 [巡展器材回箱核对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-26.html) 中选「同数换机身」，找出错件。再用 [往返器材核销台](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/products/gw-26.html) 导入[样表](../materials/input/gw-26.xlsx)，逐笔复核并导出交接明细。
+
+国文根据公开资料独立开发这些作品。访谈和工单采用模拟情境，演示结果仅适用于样本。企业名称用于标明研究对象，未接入其生产系统。
+
+## 行业专题
+
+每个专题把两到三个相关案例放在一起。环节前的数字对应案例编号，例如 26 对应 GW-26。
+
+| 业务场景 | 依次试一遍 | 下载 |
+|---|---|---|
+| 礼盒打样 | 01 抽屉推得动吗 → 09 配件怎么放 → 36 卡片放对了吗 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s01.html) · [阅读版](../public/series/s01.pdf) |
+| 电子试产 | 02 找漏掉的位号 → 22 分清换料和换行 → 18 拆开试产费 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s02.html) · [阅读版](../public/series/s02.pdf) |
+| 送检受理 | 10 按实物选表 → 38 按项目找缺项 → 03 按袋复核 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s03.html) · [阅读版](../public/series/s03.pdf) |
+| 海运报价 | 12 错过截单日 → 31 确认谁付派送费 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s04.html) · [阅读版](../public/series/s04.pdf) |
+| 机加与试验 | 05 核孔边距 → 11 对新版图 → 16 量夹持区 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s05.html) · [阅读版](../public/series/s05.pdf) |
+| 线束配对 | 21 统一看图方向 → 28 叠合两排针 → 17 逐根查接点 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s06.html) · [阅读版](../public/series/s06.pdf) |
+| 卷标生产 | 24 看分版 → 25 确认出纸方向 → 37 试印和备货 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s07.html) · [阅读版](../public/series/s07.pdf) |
+| 设备售后 | 08 确认接口 → 19 比对开头 → 33 查末尾字节 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s08.html) · [阅读版](../public/series/s08.pdf) |
+| 演出与展运 | 35 估算光束覆盖 → 34 排查通道冲突 → 26 逐件核回器材 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s09.html) · [阅读版](../public/series/s09.pdf) |
+| 装箱与运费 | 20 重排托盘 → 30 换箱规比价 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s10.html) · [阅读版](../public/series/s10.pdf) |
+| 外贸询样 | 04 袋长怎么算 → 23 线芯怎么认 → 14 核对耗材编号 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s11.html) · [阅读版](../public/series/s11.pdf) |
+| 技术资料 | 29 重排引用页 → 27 查型号后缀 → 32 找交机资料 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s12.html) · [阅读版](../public/series/s12.pdf) |
+| 设备售前 | 06 比对方向标记 → 13 逐工位试配 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s13.html) · [阅读版](../public/series/s13.pdf) |
+| 现场勘察 | 15 逐段算线长 → 39 按房间核面板 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s14.html) · [阅读版](../public/series/s14.pdf) |
+| 原始记录 | 07 对照分项数值 → 40 保留重复点号 | [互动版](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s15.html) · [阅读版](../public/series/s15.pdf) |
+
+## 三维模型
+
+| 编号 | 业务问题 | 下载作品 | 输出示例 | 资料 |
+|---|---|---|---|---|
+| GW-01 | 外盒比样品宽 6 毫米，为什么还装不下？ | [抽拉盒结构设计台](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-01.html) | 分件模型与内盒展开图 | [案例册](../public/briefs/gw-01.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-01.mp4) |
+| GW-05 | 扩一个孔，板边只剩 2 毫米 | [四孔底板建模与出图](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-05.html) | 通孔模型与二维 DXF | [案例册](../public/briefs/gw-05.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-05.mp4) |
+| GW-09 | 盒子不加长，把充电头转了 90 度 | [内托开槽与装箱推演](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-09.html) | 分层内托模型与空间核对单 | [案例册](../public/briefs/gw-09.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-09.mp4) |
+| GW-13 | 同一只 72 毫米瓶盖，两道不同的工位 | [瓶盖与工位配对模型](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-13.html) | 工位模型与试机问题单 | [案例册](../public/briefs/gw-13.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-13.mp4) |
+| GW-20 | 24 箱报了两托，第二托究竟占多少位置？ | [托盘装箱推演器](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-20.html) | 首托装箱模型与逐托唛头表 | [案例册](../public/briefs/gw-20.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-20.mp4) |
+| GW-21 | 给圆形插头统一一个观察面 | [圆形插头观察面校对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-21.html) | 插头示意模型与照片标注单 | [案例册](../public/briefs/gw-21.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-21.mp4) |
+| GW-25 | 卷标出纸方向，跟着箭头复核一次 | [卷标出纸方向预演](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-25.html) | 标签卷模型与方向确认表 | [案例册](../public/briefs/gw-25.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-25.mp4) |
+| GW-36 | 英文礼盒里藏着一张中文卡 | [多语礼盒分件样稿](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-36.html) | 礼盒分件模型与装配对版表 | [案例册](../public/briefs/gw-36.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-36.mp4) |
+
+## 工程图台
+
+| 编号 | 业务问题 | 下载作品 | 输出示例 | 资料 |
+|---|---|---|---|---|
+| GW-02 | 从电路板上找回漏掉的 R3 | [电路板上的漏料定位](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-02.html) | 逐位号采购核对表 | [案例册](../public/briefs/gw-02.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-02.mp4) |
+| GW-04 | 法语订单里被省掉的五厘米 | [快递袋双语打样稿](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-04.html) | 尺寸对照图与外语邮件草稿 | [案例册](../public/briefs/gw-04.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-04.mp4) |
+| GW-06 | 仪表草图上的两个反向标记 | [仪表标注复核图](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-06.html) | 探头标注图与疑点表 | [案例册](../public/briefs/gw-06.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-06.mp4) |
+| GW-11 | 新图生产的零件，差点被旧检验单判退 | [零件改图叠合比对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-11.html) | 变更叠图与孔位复核表 | [案例册](../public/briefs/gw-11.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-11.mp4) |
+| GW-15 | 水深 8 米，10 米的线怎么还差 3 米？ | [水下摄像布线剖面](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-15.html) | 勘察剖面图与分段长度 | [案例册](../public/briefs/gw-15.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-15.mp4) |
+| GW-16 | 试样长 132 毫米，能留出 80 毫米标距吗？ | [试样夹持区标绘](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-16.html) | 试样尺寸图与寄样说明 | [案例册](../public/briefs/gw-16.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-16.mp4) |
+| GW-17 | 四根线都在，B2 却空着 | [四芯线束接点编辑器](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-17.html) | 彩色线束图与逐针点表 | [案例册](../public/briefs/gw-17.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-17.mp4) |
+| GW-23 | 只凭材料名，两条线都像客户要的 | [线材截面询样图](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-23.html) | 线材截面图和样品请求稿 | [案例册](../public/briefs/gw-23.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-23.mp4) |
+| GW-24 | 把茶罐上的金字移回刀线内 | [茶罐标签分版校样](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-24.html) | 原创标签与三张分版图 | [案例册](../public/briefs/gw-24.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-24.mp4) |
+| GW-28 | 针距差 0.04 毫米，末针错开 0.44 毫米 | [连接器两排针脚对齐尺](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-28.html) | 针距叠图与逐针坐标表 | [案例册](../public/briefs/gw-28.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-28.mp4) |
+| GW-29 | 英文手册加了两页，中文目录差点一起改了 | [双语手册换页校对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-29.html) | 双语页码映射表和跨页校样 | [案例册](../public/briefs/gw-29.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-29.mp4) |
+| GW-34 | 灯光师推一个通道，旁边的灯为什么也会动？ | [舞台灯位与通道预演](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-34.html) | 灯位效果稿与地址分配表 | [案例册](../public/briefs/gw-34.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-34.mp4) |
+| GW-35 | 两束光能不能盖住 5 米宽的舞台？ | [双光束覆盖比较器](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-35.html) | 双语光路图与选型邮件 | [案例册](../public/briefs/gw-35.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-35.mp4) |
+| GW-39 | 业主选好银色，采购单仍写着黑色 | [智能住宅场景体验馆](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-39.html) | 场景点表、户型预览与面板清单 | [案例册](../public/briefs/gw-39.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-39.mp4) |
+
+## 服务网站
+
+| 编号 | 业务问题 | 下载作品 | 输出示例 | 资料 |
+|---|---|---|---|---|
+| GW-03 | 扫了四次，底座那袋还在桌上 | [零部件自助送样站](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-03.html) | 四联条码袋签与收样表 | [案例册](../public/briefs/gw-03.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-03.mp4) |
+| GW-08 | 客户来找蓝牙驱动，客服先要了一张照片 | [打印机连接向导](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-08.html) | 排查摘要与资料索引 | [案例册](../public/briefs/gw-08.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-08.mp4) |
+| GW-10 | 一双鞋和一片鞋面革，得分开填表 | [送检申请选表网站](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-10.html) | 申请准备清单和邮件 | [案例册](../public/briefs/gw-10.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-10.mp4) |
+| GW-12 | 晚了一天，两只柜要重新算运费 | [海运选期与询价网站](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-12.html) | 英文询价草稿与截单日历 | [案例册](../public/briefs/gw-12.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-12.mp4) |
+| GW-14 | W2180 和 W2190 之间的一次询样 | [海外耗材询样目录](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-14.html) | 英文询样邮件和选品清单 | [案例册](../public/briefs/gw-14.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-14.mp4) |
+| GW-19 | 商品条码前面多出的一个 X | [扫码枪自助复测页](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-19.html) | 测试样码与逐字符读数 | [案例册](../public/briefs/gw-19.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-19.mp4) |
+| GW-27 | 找对了整本手册，仍有可能看错一列 | [冷水机手册检索站](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-27.html) | 手册检索记录与转交单 | [案例册](../public/briefs/gw-27.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-27.mp4) |
+| GW-32 | 搜到一篇旧文后，怎样找回交机那版资料？ | [试验设备资料借阅台](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-32.html) | 资料索引和缺件交接卡 | [案例册](../public/briefs/gw-32.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-32.mp4) |
+| GW-37 | 门店要印 1,080 张货架签，先试印一张 | [中英标签纸选购页](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-37.html) | 等尺寸标签 SVG 与备货清单 | [案例册](../public/briefs/gw-37.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-37.mp4) |
+| GW-38 | 同一袋砂浆，换了检测项目就得换表 | [砂浆委托单预检页](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-38.html) | 送样前核对页与待补清单 | [案例册](../public/briefs/gw-38.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-38.mp4) |
+
+## 业务工具
+
+| 编号 | 业务问题 | 下载作品 | 输出示例 | 资料 |
+|---|---|---|---|---|
+| GW-07 | 两行产量互换，合计仍是 150 万箱 | [两份公示稿逐项对读](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-07.html) | 差异批注页与校对底表 | [案例册](../public/briefs/gw-07.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-07.mp4) |
+| GW-18 | 五百块板分三批，单价里多了哪一笔？ | [PCBA 试产成本拆单](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-18.html) | 逐项测算表与变更待办 | [案例册](../public/briefs/gw-18.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-18.mp4) |
+| GW-22 | 四行物料清单里的三处变更 | [换料影响清单](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-22.html) | 逐项增减清单与变更记录 | [案例册](../public/briefs/gw-22.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-22.mp4) |
+| GW-26 | 六件器材全回来了，怎么还少了一台相机？ | [巡展器材回箱核对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-26.html) | 往返核销清单与箱位图 | [案例册](../public/briefs/gw-26.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-26.mp4) |
+| GW-30 | 同样的体积，换个长箱就得重新比价 | [快递箱规与附加费比较](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-30.html) | 渠道比价明细和箱规图 | [案例册](../public/briefs/gw-30.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-30.mp4) |
+| GW-31 | 报价少了 1,104 元，谁来付最后一段？ | [到门费用分段说明书](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-31.html) | 中英费用边界邮件与明细表 | [案例册](../public/briefs/gw-31.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-31.mp4) |
+| GW-33 | 货号一字不差，软件却一直在等下一行 | [读码收尾字符试验台](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-33.html) | 样码字节表与接口测试记录 | [案例册](../public/briefs/gw-33.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-33.mp4) |
+| GW-40 | 点号 P02 出现两次，先别删第四行 | [测点回放与版本交接](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-40.html) | 点序回放图与版本记录 | [案例册](../public/briefs/gw-40.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-40.mp4) |
+
+## 配套程序与样表
+
+点击企业名称可查阅公开背景。每套程序含五条虚构样本，可以导入 Excel、复核、退回、补正和导出结果。横版和竖版视频演示程序操作。
 
 | 编号 | 研究对象 | 场景 | 资料 | 试用 | 演示 |
 |---|---|---|---|---|---|

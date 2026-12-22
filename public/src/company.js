@@ -1,3 +1,4 @@
+import {personnel,bindPeople} from './capabilities.js'
 import {photos} from '../data/photography.js'
 import {$,$$,label,icon,esc,saveText,rememberPage} from './common.js'
 import {departments,services,serviceBy,familyOf} from '../data/services.js'
@@ -51,7 +52,7 @@ function index(job){
  <div class="wrap section compare-steps">
   <div>${label('CHOOSING A PILOT','选试点')}<h2>先看做过的，<br>再看可以设计的。</h2></div>
   <div><a href="#cases?type=own"><b>国文自研</b><span>两项内部项目，可改样本并导出结果</span></a>
-   <a href="#cases"><b>行业应用</b><span>40 套独立开发的软件，可导入样表和导出结果</span></a>
+   <a href="#cases"><b>行业应用</b><span>40 件交互作品和 40 套配套程序，可修改样本和导出结果</span></a>
    <a href="#cases?type=transfer"><b>第三方标杆</b><span>9 项公开实践，查出处并验证迁移思路</span></a>
   </div>
  </div>${cta()}`
@@ -79,9 +80,10 @@ const responsibilities=[
 ]
 function about(){
  return `<article class="about-us">
-  <header class="wrap team-head">${label('GUOWEN TECH','认识国文')}<h1>在东莞，和一线团队<br>一起做软件<span class="hot">。</span></h1>
-   <p>东莞市国文信息科技有限公司，为制造、外贸和服务团队开发 AI 应用与业务系统。从一张单、一名经办人、一条能复核的规则开始。<br><a class="inline intro-jump" href="#about?part=intro">下载公司介绍</a></p>
+  <header class="wrap team-head">${label('GUOWEN TECH','认识国文')}<h1>在东莞，做企业用的<br>网站、工具和 AI 系统<span class="hot">。</span></h1>
+   <p>东莞市国文信息科技有限公司，服务制造、外贸和企业服务团队。你可以带一张图、一份清单或一个做起来费劲的流程来，我们一起做出可试的第一版。<br><a class="inline intro-jump" href="#about?part=people">看岗位作品</a>　　 <a class="inline intro-jump" href="#about?part=intro">下载公司介绍</a></p>
   </header>
+  ${personnel()}
   <figure class="floor-photo"><img src="./assets/scenes/factory.webp" alt="工业生产线全景" width="1836" height="856"><figcaption>行业实拍　/　生产线全景　·　<a class="inline" href="#cases?view=refs">摄影来源</a></figcaption></figure>
   <div class="paper"><div class="wrap section compare-steps">
    <div>${label('DONGGUAN','我们的起点')}<h2>把技术带到<br>有问题的那张单旁。</h2></div>
@@ -96,8 +98,9 @@ function about(){
    <dl class="role-defs">${responsibilities.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   </div>
   <div class="wrap section compare-steps">
-   <div>${label('WORKING SOFTWARE','自研项目')}<h2>试用国文自己做的工具。</h2><p>这两套程序来自国文自己的工作。这里仅保留演示所需的逻辑，数据换成虚构样本。</p></div>
-   <div><a href="#project?name=gfd"><b>国文 GFD 工具箱</b><span>核对采购、到货和发票，导出差异表</span></a>
+   <div>${label('WORKING SOFTWARE','自研项目')}<h2>试用国文自己做的工具。</h2><p>把需求交给工程师，回查走访记录，或核对采购、到货和发票。下列操作使用模拟数据。</p></div>
+   <div><a href="#project?name=intake"><b>初诊单交接</b><span>更换预约资料，再改实施范围，逐份核对原件</span></a>
+    <a href="#project?name=gfd"><b>国文 GFD 工具箱</b><span>核对采购、到货和发票，导出差异表</span></a>
     <a href="#project?name=field"><b>企业走访工作台</b><span>拜访同一家两次，检查跟进记录会不会丢</span></a>
     <a class="inline" href="#cases?type=own">查看项目来源与演示范围</a>
    </div>
@@ -105,15 +108,15 @@ function about(){
   <div class="brief-strip"><div id="intro" class="section wrap introduction">
    <div class="intro-page"><img class="intro-top" src="./assets/brand/guowen-light.svg" alt="国文信息科技 · GUOWEN TECH"><img class="intro-g" src="./assets/brand/symbol.svg" alt=""><span>重新构建<br>企业的工作方式</span></div>
    <div>${label('COMPANY PROFILE','公司介绍')}<h2>把公司介绍转给同事。</h2>
-    <p>六页 PDF 适合手机阅读。独立网页内置 40 个应用、六个案例的模拟访谈和单项估价器。下载后用浏览器打开，可以离线试用。</p>
-    <div class="intro-take"><a href="./company.pdf" download="国文信息科技-企业介绍.pdf"><b>下载介绍 PDF</b><span>六页 · 公司、应用与合作流程</span>${icon('save',18)}</a>
-     <a href="./company.html" download="国文信息科技-企业介绍.html"><b>下载独立网页</b><span>含 40 个应用与离线估价器</span>${icon('save',18)}</a></div>
+    <p>九页 PDF 讲清作品、分工和费用。独立网页收录 40 件互动作品、40 个配套程序和估价器，下载后用浏览器打开即可离线试用。</p>
+    <div class="intro-take"><a href="./company.pdf" download="国文信息科技-企业介绍.pdf"><b>下载介绍 PDF</b><span>九页 · 作品、分工、预算与验收</span>${icon('save',18)}</a>
+     <a href="./company.html" download="国文信息科技-企业介绍.html"><b>下载独立网页</b><span>40 组作品与程序 · 离线估价</span>${icon('save',18)}</a></div>
     <div class="link-group"><a class="inline" href="./company.html" target="_blank" rel="noopener noreferrer">预览独立网页</a><a class="inline" href="#delivery?part=booking">复制咨询提纲</a></div>
    </div></div></div>
  </article>${cta()}`
 }
 export function company(route,p){
- if(route==='about')return {title:'认识国文',html:about(),scrollTarget:p.get('part')==='intro'?'#intro':''}
+ if(route==='about')return {title:'认识国文',html:about(),bind:bindPeople,scrollTarget:p.get('part')==='intro'?'#intro':p.get('part')==='people'?'#people':''}
  const job=serviceBy(p.get('job'))
  return {title:job?job.name:'服务能力',html:index(job?.id||'knowledge'),bind:bindIndex,scrollTarget:job?(matchMedia('(max-width:760px)').matches?'[data-job="'+job.id+'"]':'#service-catalog'):''}
 }

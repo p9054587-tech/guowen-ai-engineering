@@ -6,6 +6,10 @@ import {scales,pains,sectors,diagnose} from '../data/rules.js'
 import {createState,currentRef,contextText,profile,outlineHTML,outlineText,bindOutline} from './lead.js'
 import {specialize,refreshLinks} from './topics.js'
 import {deliveryContact} from './assessment.js'
+import {inspection,assuranceHeader,bindInspection} from './acceptance.js'
+import {draftPlan,briefText as workText} from './studio/estimate.js'
+import {deliveryForWork} from './studio/delivery.js'
+import {findCase} from './models.js'
 import {budget,bindBudget} from './budget.js'
 const selections=new Map()
 const fieldNames={industry:'所属行业',scale:'团队规模',pain:'最想解决的环节'}
@@ -219,21 +223,25 @@ function requestList(state){
  const x=currentRef(state)
  return ['国文信息科技　/　单流程试点沟通清单',x?contextText(x):'请先选择一个岗位和一条流程','',...meeting.map(v=>v.join('　')),'','请准备',...(x?x.materials:['脱敏样本、人工结果和代表性的异常记录']),'',...(x?['交付目标　'+x.output,'验收口径　'+x.metric,'人工把关　'+x.guard,'']:[]),'阶段安排（建议，待双方确认）',...days.map(([h,t,s,d],i)=>[h+'　'+t,commitment[i][0],s,'拟交付　'+d,'签收　'+commitment[i][1]].join('\n')),'',...procurement.map(x=>x.join('\n')),'',outlineText(state),'','起算前确认范围、样本和验收人。此清单不构成报价、工期或上线承诺。'].join('\n')
 }
-function delivery(state,open,contact){
- const x=currentRef(state),route=part=>specialize('#delivery?part='+part,x?.ref)
- return `<div class="wrap delivery"><div class="page-head intro-head"><div>${label('DELIVERY','前沿部署工程')}<h1>交付与合作</h1></div>
- <p>FDE 工程师跟一线同事一起做一笔业务。每一步都说清谁提供资料、谁核准结果、出了问题怎样退回。</p></div>
- ${x?`<div class="context-bar"><span>正在讨论　<a class="inline" href="${x.href}">${esc(x.name)}</a></span><a href="#delivery" class="inline">改选通用流程</a></div>`:''}
- <nav aria-label="交付与合作目录" class="delivery-links">${[['pilot','72 小时试点'],['process','交付流程'],['data','数据与权限'],['modes','采购与交接'],['budget','投入测算'],['booking','预约沟通']].map(([k,t])=>`<a href="${route(k)}">${t}</a>`).join('')}</nav>
- <section class="section pilot" id="pilot"><div class="pilot-head"><div>${label('72 HOURS','诊断与原型')}<h2>三天，验证一条流程。</h2><p>${x?'围绕「'+esc(x.output)+'」先选一组样本。'+esc(x.materials[0])+'，留一部分给验收人员。':'选一份反复填的表，或一张常被退回的工单。适合能安排一位负责人、提供脱敏样本和人工答案的团队。'}</p>
- <p>双方确认范围、样本和验收人后开始计时。三天目标是可验证的原型，生产接入、正式上线与费用另行约定。</p><div class="link-group"><a class="btn accent" href="${specialize('#diagnosis',x?.ref)}">生成试点简报</a><button data-procurement class="inline">保存沟通清单</button></div></div>
+function delivery(state,open,contact,p){
+ const c=findCase(p.get('case'))
+ const x=currentRef(state),route=part=>specialize('#delivery?part='+part+(c?'&kind=flow':''),state.source)
+ const source=x
+ return `<div class="wrap delivery"><div class="page-head intro-head"><div>${label('DELIVERY','前沿部署工程')}<h1>交付保障</h1></div>
+ <p>FDE 工程师跟经办人一起做一笔业务，再由另一位同事独立复测。样本、差异和退回办法都要留记录。</p></div>
+ ${source?`<div class="context-bar"><span>正在讨论　<a class="inline" href="${source.href}">${esc(source.name)}</a></span><a href="#delivery" class="inline">改选通用流程</a></div>`:''}
+ <nav aria-label="交付与合作目录" class="delivery-links">${[['assure','验收表'],['pilot','72 小时试点'],['process','交付流程'],['data','数据与权限'],['modes','采购与交接'],['budget','投入测算'],['booking','预约沟通']].map(([k,t])=>`<a href="${route(k)}">${t}</a>`).join('')}</nav>
+ ${assuranceHeader(route)}
+ ${inspection(p)}
+ <section class="section pilot" id="pilot"><div class="pilot-head"><div>${label('72 HOURS','诊断与原型')}<h2>72 小时，先交一个可验证的原型</h2><p>${x?'围绕「'+esc(x.output)+'」先选一组样本。'+esc(x.materials[0])+'，留一部分给验收人员。':'选一份反复填的表，或一张常被退回的工单。适合能安排一位负责人、提供脱敏样本和人工答案的团队。'}</p>
+ <p>双方确认范围、样本和验收人后才起算。资料不全就列缺口。生产接入、正式上线与费用另行约定。</p><div class="link-group"><a class="btn accent" href="${specialize('#diagnosis',state.source)}">生成试点简报</a><button data-procurement class="inline">保存沟通清单</button></div></div>
  <figure class="story-art"><img src="./assets/industry/packaging.webp" alt="生产线上的瓦楞纸板，行业参考"><span>行业摄影 · 瓦楞纸板输送线</span></figure></div>
  <div class="day-grid">${days.map(([time,t,s,out],i)=>`<article><small>${time}</small><h3>${t}</h3><p>${s}</p><div><b>交付</b>${out}</div><p class="signoff"><b>${commitment[i][0]}</b>${commitment[i][1]}</p></article>`).join('')}</div>
  <p class="mini">参加人和时间为建议安排，准备样本与独立试用另计。样本不足或流程不明确时，先列出资料缺口。</p></section>
  <section class="section guarantee" id="process"><div><div>${label('HANDOVER','七步交付')}<h2>让一线同事能接手。</h2></div>
  <p>示例验收口径　同一批 20 张单中预留 5 张已知错单。若识别 4 张，错单检出率为 4 ÷ 5。再分别核对其余 15 张正常单的误报和总复核时间。实际阈值由双方约定。</p></div>
  <div>${process.map(([key,t,s],i)=>`<details class="folder"${i===0?' open':''}><summary><small>0${i+1}　/　${key}</small>${t}</summary><p>${s}</p></details>`).join('')}</div></section>
- <section class="section guarantee" id="data"><div>${label('DATA','数据与权限')}<h2>每份资料都有边界。</h2><p>这些是试点前需要逐条核准的事项。官网的模拟工作台和诊断在浏览器内运行，未接入客户生产系统。</p></div>
+ <section class="section guarantee" id="data"><div>${label('DATA','数据与权限')}<h2>每份资料都有边界。</h2><p>试点前先定谁能读、能转发什么、结束后怎么处理。国文官网的演示没有接入客户生产系统。打开四份初诊单，核对业务同事和工程师各自收到什么。</p><a class="inline gh-proof-link" href="#project?name=intake">看初诊单交接实测 ↗</a></div>
  <div class="data-list">${protections.map(([t,s])=>row(t,s)).join('')}</div></section>
  <section class="section" id="modes"><div class="heading"><div>${label('ENGAGEMENT','合作方式')}<h2>按准备程度选合作方式。</h2></div><p>先对齐材料、交付范围和验收人。涉及模型用量、接口、部署和后续维护的成本，分别确认。</p></div>
  <div class="day-grid">${cooperation.map(([t,k,s])=>`<article><small>${k}</small><h3>${t}</h3><p>${s}</p></article>`).join('')}</div></section>
@@ -249,10 +257,11 @@ export function consult(route,p){
    selections.set(id,state)
    return {html:assessment(state),title:'试点简报',bind:()=>bindAssessment(state)}
  }
- const part=p.get('part'),contact=deliveryContact(p)
+ const part=p.get('part'),work=p.get('kind')==='work'&&findCase(p.get('case')),contact=work?null:deliveryContact(p)
  const bind=()=>{
-   contact.bind();bindBudget(state)
-   for(const b of $$('[data-procurement]'))b.onclick=()=>saveText('国文信息科技-试点沟通清单.txt',requestList(state))
+   if(!work){contact.bind();bindBudget(state)}
+   bindInspection()
+   for(const b of $$('[data-procurement]'))b.onclick=()=>work?saveText('国文-'+work.id+'-作品沟通清单.txt',workText(work,draftPlan(work))):saveText('国文信息科技-试点沟通清单.txt',requestList(state))
  }
- return {html:delivery(state,part==='budget',contact),title:'交付与合作',bind,scrollTarget:['pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''}
+ return {html:work?deliveryForWork(work,p):delivery(state,part==='budget',contact,p),title:'交付保障与合作',bind,scrollTarget:['assure','pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''}
 }

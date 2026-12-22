@@ -29,3 +29,6 @@ for(const ref of refs){
 }
 for(const caseId of ['gw-00','job:__proto__','job:nosuchrole','study:crm','case:gw-01','job:voice\\r',null,[],true])assert.equal((await post({caseId,key:randomUUID()})).status,400)
 console.log('Only catalog identifiers accepted. Valid topics checked:',refs.length)
+for(const caseId of ['work:gw-00:011','work:gw-41:000','work:gw-16:020','work:gw-12:0000','work:gw-18:011\n'])assert.equal((await post({caseId,key:randomUUID()})).status,400)
+for(const caseId of ['work:gw-01:001','work:gw-40:110','work:gw-28:100'])assert.equal((await post({caseId,key:randomUUID()})).status,201)
+console.log('Structured work references verified')

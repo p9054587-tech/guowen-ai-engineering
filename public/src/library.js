@@ -1,3 +1,9 @@
+import {topics as collections} from '../data/series.js'
+import {pilotLog,bindPilotLog} from './field-story.js'
+import {stories} from '../data/field-stories.js'
+import {piece,formats} from './studio/selection.js'
+import {bindWork} from './studio/page.js'
+import {workPlan} from './studio/estimate.js'
 import {bindReading,fit} from './fieldnotes.js'
 import {measure,splitTime} from './metrics.js'
 import {headline} from '../data/editorial.js'
@@ -12,7 +18,7 @@ import {fieldCard,showcase,buildTrial,material} from './casework.js'
 import {evaluate} from './solutions/schema.js'
 import {workbench,bindBench,showReplay} from './workbench.js'
 import {cta} from './home.js'
-import {openMovie} from './films.js'
+import {openMovie,openReel} from './films.js'
 import {pilots} from '../data/pilots.js'
 import {reviewPanel,bindPilot,reviewText} from './pilot.js'
 export function tabs(type){
@@ -28,42 +34,58 @@ export function updateParams(q){
 const tasks=[['','全部任务'],['quote','缩短售前准备'],['docs','找出单据差异'],['knowledge','查资料与选型'],['support','分流售后'],['workflow','协调跨岗任务']]
 function results(p){
  const terms=(p.get('q')||'').trim().toLowerCase().split(/\s+/)
- const aliases={'报价':'报价 询盘 售前','询价':'报价 询盘','bom':'bom 物料','物料':'bom 物料','物流':'物流 货运 箱单','售后':'售后 工单 答疑','手册':'手册 资料','核对':'核对 比对 差异 校验 核销','图纸':'图纸 版次','rpa':'自动化 rpa'}
+ const aliases={'报价':'报价 询盘 售前','询价':'报价 询盘','bom':'bom 物料','物料':'bom 物料','物流':'物流 货运 箱单','售后':'售后 工单 答疑','手册':'手册 资料','核对':'核对 比对 差异 校验 核销','图纸':'图纸 版次','rpa':'自动化 rpa','模型':'模型 建模','3d':'三维 模型 建模','设计':'设计 建模 校样','报价单':'报价 询价','网页':'网站 网页'}
  const basic=new URLSearchParams(p);basic.delete('q')
+ const cap=p.get('cap'),byWork=cap?.startsWith('single')||(!cap&&p.get('order')==='work')
+ const order=p.get('order')
+ const showPrice=cap||['price','work'].includes(order)
+ const pricing=c=>{
+  if(!showPrice)return ''
+  const single='单件人工费试算　'+workPlan(c).amount.map(n=>'¥'+n.toLocaleString('zh-CN')).join(' – ')
+  const flow='配套试点估算　'+measure(c).offer.range.join('–')+' 万元'
+  if(byWork&&order==='price')return single+'\n'+flow
+  if(!byWork&&order==='work')return flow+'\n'+single
+  return byWork?single:flow
+ }
  const list=matches(basic).filter(c=>{
   const {offer,need,unit,before,after}=measure(c),d=profiles[c.id]
-  const result=outcome(c)
-  const words=[...headline(c),result.result,result.body,c.name,c.brand,c.title,c.id,c.city,c.groupName,c.industry,c.m.title,c.m.question,c.m.method,c.output,c.input,c.trial,c.owner,c.fact,unit,offer.name,offer.short,offer.en,need.name,d.profile,d.staff,d.pilot,...d.talks.flatMap(t=>[t.role,t.decision]),...c.m.path].join(' ').toLowerCase()
+  const result=outcome(c),w=piece(c)
+  if(p.get('format')&&w.kind!==p.get('format'))return false
+  if(cap?.startsWith('single')?workPlan(c).amount[1]>Number(cap.slice(6)):cap&&+cap<offer.range[0])return false
+  const words=[...Object.values(stories[c.id]).flat(2),w.title,w.craft,w.role,w.lead,w.context,w.output,w.kind,w.format,...headline(c),result.result,result.body,c.name,c.brand,c.title,c.id,c.city,c.groupName,c.industry,c.m.title,c.m.question,c.m.method,c.output,c.input,c.trial,c.owner,c.fact,unit,offer.name,offer.short,offer.en,need.name,d.profile,d.staff,d.pilot,...d.talks.flatMap(t=>[t.role,t.decision]),...c.m.path].join(' ').toLowerCase()
   return (!p.get('capability')||offer.id===p.get('capability'))&&terms.every(t=>(Object.hasOwn(aliases,t)?aliases[t]:t).split(' ').some(k=>words.includes(k)))
  })
  if(p.get('order')==='time')list.sort((a,b)=>{const x=measure(a),y=measure(b);return (y.before-y.after)-(x.before-x.after)})
+ if(p.get('order')==='work')list.sort((a,b)=>workPlan(a).amount[1]-workPlan(b).amount[1])
  if(p.get('order')==='price')list.sort((a,b)=>measure(a).offer.range[0]-measure(b).offer.range[0])
  const rows=p.get('layout')==='list',perPage=6
  const pages=Math.max(1,Math.ceil(list.length/perPage))
  const page=Math.max(1,Math.min(pages,Math.trunc(Number(p.get('page')))||1))
  const slice=rows?list:list.slice((page-1)*perPage,page*perPage)
  const jump=`<nav class="catalog-pager" aria-label="应用翻页"><button data-pg="${page-1}"${page===1?' disabled':''}>上一页</button><label>第 <select name="page" aria-label="选择应用页码">${Array.from({length:pages},(_,i)=>opt(i+1,String(i+1),page)).join('')}</select> / ${pages} 页</label><button data-pg="${page+1}"${page===pages?' disabled':''}>下一页</button></nav>`
- return `<div tabindex="-1" class="toolbar found"><div role="status">共 <b>${list.length}</b> 个应用${rows||pages===1?'':`<span class="range-note">　${(page-1)*perPage+1}–${(page-1)*perPage+slice.length}</span>`}</div><div class="layout-switch"><button aria-label="图示视图" data-layout="grid" aria-pressed="${!rows}">${icon('grid')}</button><button aria-label="列表视图" data-layout="list" aria-pressed="${rows}">${icon('list',20)}</button></div></div>
- ${list.length?`<div class="case-grid${rows?' list-mode':''}">${slice.map(fieldCard).join('')}</div>${!rows&&pages>1?jump:''}`:`<div class="empty"><h2>没有匹配的应用</h2><p>可以减少一个筛选条件，或用企业简称查找。</p><button class="btn" data-clear>清空条件</button></div>`}`
+ return `<div tabindex="-1" class="toolbar found"><div role="status">共 <b>${list.length}</b> 个案例${rows||pages===1?'':`<span class="range-note">　${(page-1)*perPage+1}–${(page-1)*perPage+slice.length}</span>`}</div><div class="layout-switch"><button aria-label="图示视图" data-layout="grid" aria-pressed="${!rows}">${icon('grid')}</button><button aria-label="列表视图" data-layout="list" aria-pressed="${rows}">${icon('list',20)}</button></div></div>
+ ${showPrice&&list.length?`<p class="case-budget-note">${byWork?'按单件基础工作量 × ¥1,500 / 人日试算，预算筛选看区间上限。可在作品页调整日费和增项。':'配套业务流程按首期工程预算试算，预算筛选看区间起点。单件作品另估。'}</p>`:''}
+ ${list.length?`<div class="case-grid${rows?' list-mode':''}">${slice.map((c,i)=>fieldCard(c,i,pricing(c))).join('')}</div>${!rows&&pages>1?jump:''}`:`<div class="empty"><h2>没找到符合这些条件的案例</h2><p>可以减少一个筛选条件，或用企业简称查找。</p><button class="btn" data-clear>清空条件</button></div>`}`
 }
 export function library(p){
- const open=['city','sector','pain','capability','order'].some(k=>p.get(k))
+ const open=['city','sector','pain','capability','order','cap'].some(k=>p.get(k))
  return `<section class="works-catalog industry-library"><div class="wrap catalog">
- <div class="collection-head">
-   <div>${label('Case library','行业研究与应用')}<h1>行业落地案例</h1></div>
-   <div><p>40 套可运行的行业应用，9 个标杆架构复刻。<br>用自己的工单量，测算改造值不值得做。</p>
-   <small>企业为公开研究对象。卡片时间为工时假设，详情另列样本实测。</small></div>
+ <div class="collection-head show-intro">
+   <div class="collection-name"><h1>行业案例</h1><button type="button" data-brief-film aria-haspopup="dialog">${icon('play',15)}65 秒看四个案例</button></div>
+   <div><p>40 个行业场景，80 件可运行的作品。</p>
+   <small>企业背景来自公开资料，岗位和订单为模拟。</small><a class="sets-gate" href="#cases?view=sets">按业务看 15 个专题 ↗</a></div>
  </div>
- <nav class="kind-bar" aria-label="项目来源"><a href="#cases" aria-current="page">可交互 Demo　40</a><a href="#cases?type=transfer">标杆架构复刻　9</a><button type="button" data-real aria-expanded="false">标注说明</button></nav>
- <div class="notice-real" hidden>「实战交付」仅用于有验收材料和公开授权的项目。「标杆架构复刻」展示公开案例的轻量化实现。「可交互 Demo」为国文的行业原型。也可查看<a href="#cases?type=own" class="inline">两项内部自研项目</a>，或直接操作下方应用。</div>
- <div class="collection-paths"><button type="button" class="more-paths" aria-expanded="false">其他作品与来源 ${icon('plus',17)}</button>${tabs('field')}<a class="book-pdf" href="./field-guide.pdf" target="_blank" rel="noopener noreferrer">${icon('book',18)}走访手册</a></div>
-
- <form class="filters field-filters" data-open="${open}">${finder(p,'企业、工序或产品')}<button type="button" class="filter-toggle" aria-expanded="${open}">筛选 ${icon(open?'minus':'plus',17)}</button>
+ <div class="case-sources"><nav class="kind-bar" aria-label="项目来源"><a href="#cases" aria-current="page">交互案例 40</a><a href="#cases?type=own">自研项目</a><a href="#cases?type=transfer">标杆架构复刻 9</a><button type="button" data-real aria-expanded="false">资料说明</button></nav>
+ </div>
+ <div class="notice-real" hidden>可交互 Demo 是国文用公开资料做的行业原型，访谈和业务样本均为模拟。自研项目展示内部使用场景。标杆架构复刻以第三方已公开的做法为参考。只有取得客户验收材料和披露授权的项目才会标为实战交付。<div class="collection-paths">${tabs('field')}<a class="book-pdf" href="./field-guide.pdf" target="_blank" rel="noopener noreferrer">${icon('book',18)}走访手册</a></div></div>
+ <form class="filters field-filters" data-open="${open}"><input type="hidden" name="format" value="${esc(p.get('format')||'')}"> <div class="format-menu" role="group" aria-label="按作品类型选择">${formats.map(([k,t])=>`<button data-kind="${k}" type="button" aria-pressed="${(p.get('format')||'')===k}">${t==='图纸与场景'?'图纸场景':t}<small>${projects.filter(c=>!k||piece(c).kind===k).length}</small></button>`).join('')}</div>
+${finder(p,'搜企业、工序或作品')}<button type="button" class="filter-toggle" aria-expanded="${open}">筛选 ${icon(open?'minus':'plus',17)}</button>
  ${selector('city','城市',['东莞','广州','深圳','珠海'].map(x=>[x,x]),p.get('city'))}
  ${selector('sector','行业',Object.entries(groups).map(([k,v])=>[k,v.name]),p.get('sector'))}
  ${selector('pain','任务',tasks.slice(1),p.get('pain'))}
  ${selector('capability','能力',offers.slice(0,4).map(o=>[o.id,o.short]),p.get('capability'))}
- ${selector('order','排序',[['','推荐顺序'],['time','假设节时最多'],['price','起步预算最低']],p.get('order'),false)}
+ ${selector('cap','预算',[['','全部预算'],['single15000','单件上限 1.5 万内'],['single16500','单件上限 1.65 万内'],['single18000','单件上限 1.8 万内'],['1.5','试点 1.5 万内起步'],['2','试点 2 万内起步'],['3','试点 3 万内起步']],p.get('cap'),false)}
+ ${selector('order','排序',[['','推荐顺序'],['time','假设节时最多'],['price','试点起步价最低'],['work','单件上限最低']],p.get('order'),false)}
  <button type="button" class="clear" data-clear>${icon('reset',16)}清空</button></form>
  <div class="results">${results(p)}</div></div></section>${cta()}`
 }
@@ -71,7 +93,6 @@ export function bindLibrary(p){
  const form=$('.filters'),list=$('.results')
  let layout=p.get('layout')
  const real=$('[data-real]');real.onclick=()=>{const note=$('.notice-real');note.hidden=!note.hidden;real.setAttribute('aria-expanded',String(!note.hidden))}
- const more=$('.more-paths');more.onclick=()=>{const expanded=more.getAttribute('aria-expanded')==='true';more.setAttribute('aria-expanded',String(!expanded));more.innerHTML='其他作品与来源 '+icon(expanded?'plus':'minus',17)}
  const showFilters=(on)=>{
    form.dataset.open=String(on)
    const t=$('.filter-toggle',form)
@@ -84,6 +105,7 @@ export function bindLibrary(p){
   if(layout==='list')q.set('layout','list')
   if(layout!=='list'&&Number.isInteger(page)&&page>1)q.set('page',page)
 
+  $$('[data-kind]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.kind===(q.get('format')||''))))
   updateParams(q);list.innerHTML=results(q)
  }
  form.onsubmit=e=>{e.preventDefault();refresh()}
@@ -96,11 +118,12 @@ export function bindLibrary(p){
  }
  list.onchange=e=>{if(e.target.name==='page')jump(e.target.value)}
  $('.catalog').onclick=e=>{
-  if(e.target.closest('[data-clear]')){for(const n of $$('input,select',form))n.value='';showFilters(false);refresh();$('input',form).focus({preventScroll:true});form.scrollIntoView({block:'nearest'})}
+  if(e.target.closest('[data-clear]')){for(const n of $$('input,select',form))n.value='';showFilters(false);refresh();$('input[type=search]',form).focus({preventScroll:true});form.scrollIntoView({block:'nearest'})}
 
+  const kind=e.target.closest('[data-kind]');if(kind){form.elements.namedItem('format').value=kind.dataset.kind;refresh();return}
   const pg=e.target.closest('[data-pg]');if(pg){jump(pg.dataset.pg);return}
   const play=e.target.closest('[data-play]')
-  if(play)showReplay(findCase(play.dataset.play))
+  if(play)openReel(findCase(play.dataset.play))
   const choice=e.target.closest('[data-layout]')
   if(choice){layout=choice.dataset.layout;refresh();$('[data-layout="'+layout+'"]').focus({preventScroll:true})}
   const card=e.target.closest('[data-case],[data-case-link]')
@@ -153,10 +176,12 @@ export function detail(c,solo=false){
  const m=c.m,prev=projects[(c.n+38)%40],next=projects[c.n%40],route=solo?demoUrl:caseUrl
  const {read,revert}=pilots[c.id]
  const common=buildTrial(c,back(c),solo)+`${workbench(c)}
- <div class="case-continue"><a class="inline" href="${diagUrl(c.id)}">以${c.output}为试点</a><a class="inline" href="#delivery?case=${c.id}&part=budget">测算投入与工时</a></div></div>`
- const nav=`<div class="wrap nav-split case-next"><a href="${route(prev.id)}"><small>上一个案例</small><b>${prev.brand}</b></a><a class="inline" href="${esc(back(c))}" data-back>返回应用案例</a><a href="${route(next.id)}"><small>下一个案例</small><b>${next.brand}</b></a></div>`
+ <div class="case-continue"><a class="inline" href="#delivery?part=assure&case=${c.id}&kind=flow">填写流程验收表</a><a class="inline" href="${diagUrl(c.id)}">以${c.output}为试点</a><a class="inline" href="#delivery?case=${c.id}&part=budget">测算投入与工时</a></div></div>`
+ const inSet=collections.find(t=>t.seq.includes(c.id))
+ const nearby=!solo&&inSet?`<p class="wrap sets-nearby"><a class="sets-gate" href="#cases?view=sets&set=${inSet.key}&step=${inSet.seq.indexOf(c.id)+1}">继续看「${esc(inSet.name)}」专题 · 共 ${inSet.seq.length} 例 ↗</a></p>`:''
+ const nav=nearby+`<div class="wrap nav-split case-next"><a href="${route(prev.id)}"><small>上一个案例</small><b>${prev.brand}</b></a><a class="inline" href="${esc(back(c))}" data-back>返回应用案例</a><a href="${route(next.id)}"><small>下一个案例</small><b>${next.brand}</b></a></div>`
  if(solo)return common+nav
- return showcase(c,back(c))+fit(c,estimate(c))+`<details class="wrap pilot-fold try-fold"><summary><span>亲手试一笔业务</span><span>逐步核对、修改和导出 ${icon('plus',22)}</span></summary><div class="wrap method-panel">${panel(c)}</div>`+common+`</details><div class="wrap">
+ return showcase(c,back(c))+pilotLog(c)+fit(c,estimate(c))+`<details class="wrap pilot-fold try-fold"><summary><span>亲手试一笔业务</span><span>逐步核对、修改和导出 ${icon('plus',22)}</span></summary><div class="wrap method-panel">${panel(c)}</div>`+common+`</details><div class="wrap">
   <details class="pilot-fold"><summary><span>在自己的企业试用</span><span>试点步骤、工时与验收 ${icon('plus',22)}</span></summary>
   <section class="section"><div class="heading"><div>${label('PILOT','试点与验收')}<h2>用同一批旧单做对照。</h2></div><a class="inline" href="${diagUrl(c.id)}">按此场景生成诊断简报</a></div>
    <div class="case-plan"><div class="case-sop">
@@ -170,7 +195,7 @@ export function detail(c,solo=false){
   <details class="pilot-fold media-fold"><summary><span>查看演示资料</span><span>截图、流程图与行业摄影 ${icon('plus',22)}</span></summary><section class="section"><div class="heading"><div>${label('ARTIFACTS','演示资料')}<h2>带去现场的两张图</h2></div><button class="btn ghost thin" data-plan>${icon('save')}下载试点说明</button></div>${gallery(c)}<div class="film-access"><a class="inline" href="#films?case=${c.id}">在短片库查看横竖版</a><button class="btn ghost thin" data-watch-movie>${icon('play',15)}播放操作短片</button></div>${material(c)}</section></details></div>`+nav+cta(c.id)
 }
 export function bindDetail(c){
- bindReading(c);bindBench(c);bindCalc();bindPilot(c)
+ bindReading(c);bindBench(c);bindCalc();bindPilot(c);bindWork(c);bindPilotLog(c)
  const take=$('[data-sendable]')
  if(take)take.onclick=async()=>{
    const note=$('[data-saved]')
@@ -208,3 +233,4 @@ export function bindDetail(c){
   saveText(c.id+'-'+c.brand+'-模拟试点说明.txt',[c.name+'  /  '+c.m.title,'国文信息科技独立模拟研究，非该企业合作或实施记录。','',c.fact,c.sourceLabel+' '+c.source,'','首访问法',c.question,'业务假设',c.input,c.m.method,'',...c.m.path.map((s,i)=>(i+1)+'  '+s),'',c.owner+'  /  '+c.sample,$('.case-sop').textContent,'',c.output,c.review,c.metric,'',reviewText(c),'',cset.every(f=>f.value&&f.validity.valid)?`示例测算（含复核）　每月 ${n} 笔 ×（${a} − ${b}）分钟 ÷ 60 = ${money((a-b)*n/60,2)} 小时。并非客户成绩。`:'工时参数未确认。'].join('\n'))
  }
 }
+export const caseTitle=c=>stories[c.id].title

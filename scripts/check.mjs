@@ -196,3 +196,6 @@ for(const c of projects){
 unique(binaries,'program or handover file')
 console.log('40 independent apps, photos, handovers, unique film subjects and self-contained company profiles verified')
 await import('./enterprise-check.mjs')
+await import('./portfolio-check.mjs')
+await import('./series-check.mjs')
+await import('./intake-check.mjs')

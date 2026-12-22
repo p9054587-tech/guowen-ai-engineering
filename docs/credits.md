@@ -2,6 +2,8 @@
 
 行业摄影只作产品或工序说明。图片许可均保留原作者信息，网站会等比缩放、转为 WebP，并根据版面取景。采用相同方式共享条款的改作沿用原图许可。国文标志、应用界面与第三方资料分别归各自权利人。
 
+第 12 版的[案例作品](applications.md)展示国文开发的界面与模拟工单。案例短片演示样本操作，照片与第三方资料的用途限于说明相关业务背景。可查阅[作品资料来源](../public/src/studio/sources.js)。
+
 | 素材 | 原始作品 | 作者 | 许可 |
 |---|---|---|---|
 | [包装印后使用的模切刀模与压痕线](../public/assets/editorial/gw-01.webp) | [Marbach-Stanzform Prägung.jpg](https://commons.wikimedia.org/wiki/File:Marbach-Stanzform_Pr%C3%A4gung.jpg) | Marbach Group | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |

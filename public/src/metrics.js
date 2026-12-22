@@ -1,7 +1,8 @@
 import {esc,icon,caseUrl} from './common.js'
 import {outcome} from '../data/outcomes.js'
-import {photos} from '../data/photography.js'
-import {framing} from '../data/editorial.js'
+import {storyLine} from './type.js'
+import {stories} from '../data/field-stories.js'
+import {piece} from './studio/selection.js'
 import {caseNeeds,byNeed,byOffer} from '../data/offers.js'
 import {productFile} from './products/index.js'
 // A buyer-editable scenario: active minutes per unit, inclusive of final review.
@@ -28,16 +29,19 @@ export function measure(c){
  return {unit,before,after,count,need,offer:byOffer(need.offer)}
 }
 export const splitTime=(before,after)=>`<span class="time-pair"><b>${before}<small>分钟</small></b><span aria-hidden="true">→</span><span class="sr-only">变为</span><strong>${after}<small>分钟</small></strong></span>`
-export function impactCard(c,i){
- const photo=photos[c.id],{unit,before,after}=measure(c)
+export function impactCard(c,i,pricing=null){
+ const w=piece(c),{offer}=measure(c)
  return `<article class="impact">
  <a class="impact-link" data-case="${c.id}" href="${caseUrl(c.id)}">
-  <div class="impact-view"><img ${i>=3?'loading="lazy"':''} src="./assets/${photo.file}" style="object-position:${framing(c)}" alt="${esc(photo.caption)} · 行业实拍">
-  <span class="demo-tag">可交互 Demo</span><div class="impact-time"><span>单次工时假设 · 含复核</span>${splitTime(before,after)}</div></div>
-  <div class="impact-label"><div><small>${c.industry}　/　${c.brand}业务研究</small><h3>${unit}</h3><p class="fixture-hit"><span>样本实测</span>${esc(outcome(c).result)}</p></div>${icon('book',20)}</div>
+  <div class="work-art"><img ${i>=3?'loading="lazy"':''} src="./assets/scenes/${c.id}-1.webp" alt="${esc(w.title)} · ${esc(w.results[1][0])}运行截图" width="900" height="540"></div>
+  <div class="work-caption">
+   <div class="work-index"><span>${esc(c.brand)} · 业务研究</span><span>${w.format}</span></div>
+   <h3>${storyLine(stories[c.id].title)}</h3>
+   <p><b>${esc(w.value)}</b>${esc(w.context)}</p><span class="case-tool">${esc(w.title)}</span>${typeof pricing==='string'&&pricing?`<span class="price-inline">${esc(pricing)}</span>`:''}
+  </div>
  </a>
- <div class="impact-actions"><a href="${caseUrl(c.id)}" data-case-link="${c.id}" aria-label="案例详情 · ${c.brand}">案例详情</a>
- <a href="${productFile(c)}" target="_blank" rel="noopener noreferrer" data-open-app="${c.id}" aria-label="打开应用 · ${c.m.title}">打开应用</a>
- <button data-play="${c.id}" aria-label="播放${c.brand}的流程演示">${icon('play',13)} 演示</button></div>
+ <div class="impact-actions"><a href="${caseUrl(c.id)}" data-case-link="${c.id}" aria-label="查看案例 · ${esc(w.title)}" title="案例详情、试点预算与工时假设">查看案例</a>
+ <a href="${productFile(c)}" target="_blank" rel="noopener noreferrer" data-open-app="${c.id}" aria-label="配套程序 · ${c.m.title}" title="${esc(c.m.title+' · '+outcome(c).result)}">配套程序</a>
+ <button data-play="${c.id}" aria-label="播放 66 秒案例 · ${c.brand}业务研究">${icon('play',13)} 66 秒</button></div>
  </article>`
 }

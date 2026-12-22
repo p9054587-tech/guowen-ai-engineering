@@ -2,6 +2,14 @@
 // A self-contained case preview built exclusively from immutable public fixtures.
 // No copy of form data, imported rows, navigation state or customer details is taken.
 import {esc} from './common.js'
+import {stories} from '../data/field-stories.js'
+import {batchLog} from './test-batch.js'
+import {caseHeading} from './type.js'
+import {handoffs} from '../data/handoffs.js'
+import {piece} from './studio/selection.js'
+import {sources} from './studio/sources.js'
+import {acceptanceFor,reportFor} from './acceptance.js'
+import {workPlan} from './studio/estimate.js'
 import {headline,framingStyle} from '../data/editorial.js'
 import {profiles} from '../data/discovery.js'
 import {measure} from './metrics.js'
@@ -18,11 +26,24 @@ const hyperlink=(href,text)=>`<a href="${esc(href)}" target="_blank" rel="noopen
 const assets=c=>[
  'assets/brand/guowen-light.svg','assets/editorial/'+c.id+'.webp',
  'assets/app/'+c.id+'.webp','assets/workflow/'+c.id+'.svg',
- 'products/'+c.id+'.html','examples/'+c.id+'.html'
+ 'products/'+c.id+'.html','examples/'+c.id+'.html',
+ 'showroom/'+c.id+'.html','assets/showroom/'+c.id+'.webp',
+ 'assets/scenes/'+c.id+'-1.webp','assets/scenes/'+c.id+'-2.webp','assets/reel/'+c.id+'.mp4'
 ]
 const mount=`
 const $=id=>document.getElementById(id)
 const form=$('times')
+const movie=$('scene-film'),video=$('case-video')
+movie.ontoggle=()=>{
+ if(!movie.open){video.pause();return}
+ if(!video.hasAttribute('src'))video.src=$('video-save').getAttribute('href')
+}
+$('watch-now').onclick=()=>{
+ movie.open=true
+ if(!video.hasAttribute('src'))video.src=$('video-save').getAttribute('href')
+ movie.scrollIntoView({block:'start'})
+ video.play().catch(()=>{})
+}
 function showTime(){
  const [n,b,a]=[...form.querySelectorAll('input')].map(field=>field.valueAsNumber)
  const delta=Math.round((b-a)*n/6)/10
@@ -67,24 +88,55 @@ $('copy').onclick=async()=>{
 `
 
 export async function makePacket(c,load){
- const files=assets(c)
- const [logo,photo,screen,flow,program,report]=await Promise.all(files.map(load))
- if(![logo,photo,screen,flow,program,report].every(x=>x&&/^[a-zA-Z0-9+/]+=*$/.test(x)))throw Error('资源读取失败')
+ const files=assets(c),story=stories[c.id]
+ const [logo,photo,screen,flow,program,report,work,shot,alertImage,fixedImage,clip]=await Promise.all(files.map(load))
+ if(![logo,photo,screen,flow,program,report,work,shot,alertImage,fixedImage,clip].every(x=>x&&/^[a-zA-Z0-9+/]+=*$/.test(x)))throw Error('资源读取失败')
  const {unit,before,after,count,offer:o}=measure(c),d=profiles[c.id]
  const ref=s=>/asealogistics\.com|dgjzjc\.com\.cn/.test(s.url)?esc(s.title)+'（访问受限）':hyperlink(s.url,s.title)
+ const w=piece(c),h=handoffs[c.id],mat=sources[c.id],base=workPlan(c)
+ const blankCSV=k=>{
+  const a=acceptanceFor(k,c.id)
+  return 'data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(reportFor(a,{version:'',target:'',rows:a.rows.map(()=>({status:0,memo:''}))}))
+ }
  const {m,id}=c,p=photos[id],a=outcome(c),s=edition(c),pilot=pilots[id]
  const run=sampleBatch(c),doc=manifest(c,run),label=c.groupName+'　/　'+id.toUpperCase()
  const line=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`
  const card=(d)=>`<div><strong>${d[1]}</strong><span>${d[0]}</span></div>`
  return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; frame-src blob:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; frame-src blob:; img-src data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b1019">
-<title>${m.title} · ${c.brand}业务研究 · 国文信息科技</title>
+<title>${esc(w.title)}与${m.title} · ${c.brand}业务研究 · 国文信息科技</title>
 <style>${styles}</style></head><body>
 <header class="wrap"><img class="logo" src="data:image/svg+xml;base64,${logo}" alt="国文信息科技 · GUOWEN TECH"><span>${label}</span></header>
-<main><section class="wrap top">
- <div><small>行业应用　/　国文自主开发</small>
+<main>
+<section class="wrap top work-first">
+ <div><small>${esc(h.trade)}　/　模拟来件</small>
+ <h1>${caseHeading(story.title)}</h1><p>${esc(h.order)}</p>
+ <div class="cta"><button type="button" id="watch-now" class="accent">看 66 秒案例</button><button data-preview="work" type="button">操作${esc(w.title)}</button>
+ <a href="data:text/html;base64,${work}" id="work" download="${esc(w.title)}.html">保存作品</a></div>
+ <div class="note">${esc(c.name)}　/　公开资料研究<br>国文独立设计，访谈和样本由国文模拟。独立演示不代表该企业委托或验收。</div></div>
+ <figure><img src="data:image/webp;base64,${shot}" alt="${esc(w.title)}运行截图"><figcaption>${esc(w.craft)}　/　${esc(w.output)}</figcaption></figure>
+</section>
+<section class="wrap story-file">
+ <details id="scene-film"><summary>播放或保存短片　/　66 秒 · 无声字幕</summary><div class="reelbox">
+ <video controls playsinline muted preload="none" id="case-video" aria-label="${esc(w.title)}业务演示"></video>
+ <div><h2>${esc(story.request)}</h2><p>${esc(story.found)}</p><a id="video-save" href="data:video/mp4;base64,${clip}" download="国文-${c.id}-${esc(w.title)}.mp4">下载 MP4</a></div></div></details>
+ <div class="s-facts">${story.fig.map(([v,k])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
+ <div class="s-columns"><div><small>起初的需求　/　情境推演</small><h2>${esc(story.request)}</h2><p>${esc(story.found)}</p></div>
+ <div><small>我们改了哪一步</small><h2>${esc(w.title)}</h2><p>${esc(story.design)}</p></div></div>
+ <div class="s-columns">
+ ${[alertImage,fixedImage].map((img,i)=>`<figure><img src="data:image/webp;base64,${img}" alt="${esc(w.results[i+1][0])}"><figcaption>${esc(w.results[i+1][0])}　/　${esc(w.results[i+1][1])}</figcaption></figure>`).join('')}</div>
+ <div class="s-route"><p>原做法　${esc(story.before.join(' → '))}</p><p>用原型　${esc(story.after.join(' → '))}</p></div>
+ <details><summary>下一次怎样复测</summary><p>${esc(story.next)}</p><p>建议记录　${esc(story.kpi)}</p><p>目前没有该企业实测数据。建议用同一批样本分别跑原流程和试用版本。计入复核和返工的人工时间，扣除等待。每交给另一位同事处理一次，记一次接手。</p>
+ <p><a data-blank-run href="data:text/csv;charset=utf-8,%EF%BB%BF${encodeURIComponent(batchLog(c))}" download="国文-${c.id}-同批试用对照.csv">保存空白对照表 CSV</a></p></details>
+</section>
+<section class="light"><div class="wrap process">
+ <div><small>第一件作品　/　${esc(w.kind)}</small><h2>${esc(w.title)}</h2><p>${esc(h.move)}</p><p>${esc(h.pass)}</p><div class="cta"><a href="${blankCSV('work')}" download="${esc(w.title)}-验收表.csv">取作品验收表</a><a href="${blankCSV('flow')}" download="${esc(m.title)}-验收表.csv">取流程验收表</a></div></div>
+ <dl>${w.results.map(([t,r])=>line(t,r)).join('')}${line('工作量假设',base.days.join('–')+' 人日。'+base.bundle.limit+'业务系统对接另计。')}<div><dt>公开线索</dt><dd>${esc(mat.fact)}<br>${mat.evidence==='正文'?hyperlink(mat.url,mat.title):esc(mat.title)+'（检索收录，原页访问受限）'}</dd></div></dl>
+</div></section>
+<section class="wrap top">
+ <div><small>配套程序　/　另一组样本</small>
   <h1>${headline(c).map(t=>`<span>${esc(t)}</span>`).join('')}</h1><p>${esc(s.story)}</p>
   <div class="cta"><button class="accent" data-preview="program">打开${m.title}</button>
    <a href="data:text/html;base64,${program}" id="program" download="${m.title}.html">下载程序</a></div>
@@ -147,7 +199,7 @@ async function localAsset(file){
   blob=await res.blob()
  }
  if(!blob?.size||blob.size>8*1024*1024)throw Error('文件格式异常')
- if(file.startsWith('products/')&&!(await blob.text()).includes('Content-Security-Policy'))throw Error('文件不完整')
+ if((file.startsWith('products/')||file.startsWith('showroom/'))&&!(await blob.text()).includes('Content-Security-Policy'))throw Error('文件不完整')
  return await new Promise((resolve,reject)=>{
   const reader=new FileReader()
   reader.onload=()=>resolve(reader.result.split(',')[1])
@@ -165,6 +217,18 @@ export async function savePacket(c){
 }
 
 const styles=`
+.story-file{padding:0 0 45px}.story-file summary{padding:15px 0;color:#9ee8ff;cursor:pointer;line-height:1.6;font-size:1.06rem}.story-file details{border-top:1px solid #38516a}
+.story-file h2{margin:10px 0;font-size:clamp(23px,2vw,34px);text-wrap:balance}
+.reelbox,.s-columns{display:grid;grid-template-columns:1fr 1fr;gap:22px 5%;margin-bottom:24px}
+.reelbox{align-items:center}.reelbox video{width:100%;max-height:72vh;background:#060b14;aspect-ratio:4/5}
+.s-columns figure img{width:100%;aspect-ratio:5/3;object-fit:contain}
+.s-facts{border-block:1px solid #33536a;padding:24px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 32px;gap:9px}
+.s-facts b,.s-facts span{display:block}.s-facts b{color:#97e4ff;font-size:clamp(17px,3vw,40px);line-height:1.3}.s-facts span{font-size:clamp(13px,1.22vw,18px);margin-top:7px;line-height:1.5}
+.s-route{padding:9px 0 20px}.s-route p+p{color:#9ee4ff}
+.work-first h1 span.nowrap{display:inline;white-space:nowrap}
+@media(max-width:750px){.reelbox,.s-columns{grid-template-columns:1fr}}
+@media print{#scene-film,#watch-now{display:none}.s-facts b,.s-route p+p{color:#1056ac}.s-columns,.s-facts,.s-route{break-inside:avoid}}
+
 *{box-sizing:border-box}body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}body{font:400 17px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--fg:#fff;--muted:#bfcee2;--border:#253850;--sky:#7bdfff;--bg:#0b1019;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}.light{--fg:#0b192c;--muted:#374d6a;--border:#c4d4ea;--sky:#1451c2;color:var(--fg);background:#f2f7fd}.wrap{max-width:1160px;width:88%;margin:auto}img{width:100%;height:auto;display:block}header,footer{font-size:15px;color:#b5c5dc}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:22px 0}.logo{width:174px}footer{padding:32px 0;border-top:1px solid var(--border)}
 a,button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-underline-offset:5px}button{padding:0;background:none;border:none}button:hover,a:hover{color:var(--sky)}:focus-visible{outline:3px solid #6498ff;outline-offset:3px}
 .top,.proof,.process,.ending,.workflow{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1fr);gap:7%;align-items:center;padding-block:clamp(64px,7vw,116px)}.photo{aspect-ratio:1.18;object-fit:cover;background:#142239}.top figure img,.proof img,.workflow img{border-radius:5px}.proof img,.workflow img{box-shadow:0 12px 40px #0b234922}.process,.ending{align-items:start}.proof{padding-bottom:62px}h1,h2{font-size:clamp(37px,3.6vw,58px);font-weight:650;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;margin:19px 0 24px}h2{font-size:clamp(32px,3vw,44px)}h3{font-size:22px;margin-bottom:17px}p{color:var(--muted)}p+p{margin-top:17px}

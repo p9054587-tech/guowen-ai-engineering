@@ -32,10 +32,10 @@ async function render(restore=false){
  const c=findCase(p.get('case')),type=p.get('type')
  let urlKey=location.hash||'#home'
  const pos=restore?scrollPos.get(urlKey):0
- if(route==='delivery'&&document.body.dataset.page==='delivery'&&$('.delivery')&&topic(route,p)===main.dataset.context){
+ if(route==='delivery'&&document.body.dataset.page==='delivery'&&$('.delivery')&&topic(route,p)===main.dataset.context&&main.dataset.inspection===(p.get('kind')||'')){
    const part=p.get('part')
-   currentTarget=['pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''
-   if(part==='budget')$('.economy').open=true
+   currentTarget=['assure','pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''
+   if(part==='budget'&&$('.economy'))$('.economy').open=true
    pageKey=urlKey
    if(pos)window.scrollTo(0,pos)
    else if(currentTarget)$(currentTarget).scrollIntoView({block:'start'})
@@ -47,10 +47,13 @@ async function render(restore=false){
  if(route==='home'){html=home();bind=bindHome;if(p.get('part')==='work')scrollTarget='#work'}
  else if(route==='solutions'){
   const x=await import('./offer-ui.js')
-  ;({html,title,bind}=x.solutions(p))
+  ;({html,title,bind,scrollTarget}=x.solutions(p))
  }else if(route==='benchmarks'){
   const x=await import('./benchmarks.js')
   ;({html,title,bind,scrollTarget}=x.benchmarks(p))
+ }else if(route==='project'&&p.get('name')==='intake'){
+  const x=await import('./intake.js')
+  ;({html,title,bind}=x.intake());active='cases'
  }else if(route==='project'){
   const x=await import('./portfolio.js')
   ;({html,title,bind}=x.product(p));active='cases'
@@ -58,9 +61,18 @@ async function render(restore=false){
   const x=await import('./company.js')
   ;({html,title,bind,scrollTarget}=x.company(route,p))
  }else if((route==='cases'||route==='demo')&&p.has('case')){
-  if(c){const x=await import('./library.js');html=x.detail(c,route==='demo');bind=()=>x.bindDetail(c);title=c.brand+' · '+c.m.title}
+  if(c){const x=await import('./library.js');html=x.detail(c,route==='demo');bind=()=>{
+   if(route==='cases'&&p.get('sample')==='issue'){
+    const work=$('[data-mount-work]',main)
+    if(work)work.dataset.wanted='1'
+   }
+   x.bindDetail(c)
+  };title=c.brand+' · '+(route==='demo'?c.m.title:x.caseTitle(c));if(route==='cases'&&p.get('part')==='work')scrollTarget='#work-model'}
  }else if(route==='cases'){
-  if(p.get('view')==='refs'||p.get('view')==='methods'||p.has('focus')||['transfer','demo','sample','own','joint'].includes(type)||p.has('industry')&&!type){
+  if(p.get('view')==='sets'){
+   const x=await import('./series.js')
+   ;({html,title,bind}=x.series(p))
+  }else if(p.get('view')==='refs'||p.get('view')==='methods'||p.has('focus')||['transfer','demo','sample','own','joint'].includes(type)||p.has('industry')&&!type){
    const x=await import('./research.js')
    ;({html,title,bind,active,scrollTarget}=x.research(p))
   }else{const x=await import('./library.js');html=x.library(p);bind=()=>x.bindLibrary(p);title='行业应用案例'}
@@ -84,6 +96,7 @@ async function render(restore=false){
  if(active?.startsWith('cases?'))active='cases'
  if(route==='services')active='solutions'
  main.dataset.context=topic(route,p)
+ main.dataset.inspection=p.get('kind')||''
  document.body.dataset.page=route
  pageKey=urlKey
  document.title=(html?title:'未找到页面')+' · 国文信息科技'
@@ -93,13 +106,26 @@ async function render(restore=false){
  }
  currentTarget=scrollTarget
  refreshLinks(route,p)
+ const primary=$('.nav-cta'),workSelected=route==='solutions'&&findCase(p.get('work'))
+ primary.textContent='预约咨询'
  const direct=route==='cases'&&c&&$('.try-fold',main)
+ const inspectWork=route==='delivery'&&c&&p.get('kind')==='work'
+ const mobileBook=$('#mobile [data-gw-book]')||$('#mobile a[href^="#delivery?part=booking"]')
+ if(mobileBook)mobileBook.dataset.gwBook='1'
  const mid=$('.quick a:nth-child(2)')
  if(!mid.dataset.initial)mid.dataset.initial=mid.innerHTML
  mid.innerHTML=direct?icon('play',16)+'试用样本':mid.dataset.initial
  mid.href=direct?'#demo?case='+c.id:'#cases?type=own'
  mid.onclick=direct?e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();$('[data-chapter="try-one"]').click()}}:null
- if(direct)$('.quick .book').textContent='测算同款'
+ if(direct||inspectWork){$('.quick .book').textContent='作品估价';$('.quick .book').href='#solutions?work='+c.id}
+ if(direct||workSelected||inspectWork){
+  const work=workSelected||c
+  primary.textContent='预约作品';primary.href='#solutions?work='+work.id+'&part=contact'
+  if(mobileBook)mobileBook.href=primary.href
+  for(const a of $$('.main-nav a[href^="#delivery"],#mobile [data-pilot-link],.foot-nav a[href^="#delivery"]'))a.href='#delivery?case='+work.id+'&kind=work'
+ }
+ if(route==='solutions'&&findCase(p.get('work'))){const button=$('.quick .book');button.textContent='预约讨论';button.href=primary.href}
+ $('.quick .book').onclick=route==='solutions'&&findCase(p.get('work'))?e=>{e.preventDefault();$('[data-book-piece]').click()}:null
  disconnect=bind?.()
  if(id>1)main.focus({preventScroll:true})
  if(pos)window.scrollTo(0,pos)
@@ -112,9 +138,20 @@ window.addEventListener('popstate',e=>{goingBack=!!e.state?.seen})
 window.addEventListener('hashchange',()=>{const restore=goingBack;goingBack=false;render(restore);rememberPage()})
 window.addEventListener('gw-filter',()=>{pageKey=location.hash;scrollPos.set(pageKey,scrollY);const [route,query]=pageKey.slice(1).split('?');refreshLinks(route,new URLSearchParams(query))})
 document.addEventListener('click',e=>{
+ const trailer=e.target.closest('[data-brief-film]')
+ if(trailer){
+  import('./films.js').then(({openBriefFilm})=>{
+   if(trailer.isConnected&&!document.querySelector('dialog[open]'))openBriefFilm()
+  }).catch(()=>{if(trailer.isConnected){
+    if(globalThis.gwOfflineMedia){trailer.textContent='重开离线目录后再试';return}
+    location.href='./assets/brand/field-demo.mp4'
+   }})
+  return
+ }
  const a=e.target.closest('a[href]')
  if(!header.contains(e.target)||a)toggle(false)
- if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return
+ if(e.defaultPrevented||!a||e.metaKey||e.ctrlKey||e.shiftKey)return
+ if((a.classList.contains('nav-cta')||a.dataset.gwBook)&&$('[data-book-piece]')){e.preventDefault();$('[data-book-piece]').click();return}
  if(a.classList.contains('skip')){e.preventDefault();main.focus();return}
  if(document.body.dataset.page==='diagnosis'&&a.classList.contains('nav-cta')&&$('.callback')){
   e.preventDefault();$('.callback').scrollIntoView({block:'start'});return

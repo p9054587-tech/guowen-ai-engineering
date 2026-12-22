@@ -20,7 +20,7 @@ const copy={
  sample:['SMALL BUSINESS','中小企业轻量样板','用旧单验证一项工作。用时和业务量均为示例假设，效果待实测。'],
  transfer:['CASE RESEARCH','标杆架构复刻','9 个第三方项目的指标归原披露方。国文独立制作轻量版，复现关键流程，使用模拟数据。'],
  demo:['CONCEPT','概念演示','用一张模拟工单尝试分派、接收与退回。修改只在当前页面有效。'],
- own:['IN-HOUSE','国文的自研项目','下面两个项目源自国文内部工作。演示保留可运行的业务逻辑，所有输入均换为虚构样本。'],
+ own:['IN-HOUSE','国文的自研项目','从初诊单、走访记录到采购复核，三件工作都来自国文自己。这里用模拟数据重跑，原件和操作过程都可以查。'],
  refs:['REFERENCE LIBRARY','作品与来源','从真实产品、创意作品和工程实践中学到的做法。下列外部作品归原作者或所属团队所有。'],
  all:['CASE LIBRARY','案例与方法','按行业找出样板、第三方标杆或概念演示。每条资料分别说明出处、适用对象和验证办法。']
 }
@@ -30,8 +30,12 @@ function head(key){
 }
 function own(){
  return `<div class="wrap research-index own-evidence">${head('own')}
+ <article class="gh-entry">
+ <div>${label('FIELD TEST','国文初诊 · 文件交接')}<h2>换了联系人，工程师收到的文件会变吗？</h2><p>同一笔外贸询盘，换两组预约资料，再变更一次接入范围。打开四份初诊单，看看哪些内容留下了，哪两项工作让预算发生变化。</p><a class="btn accent" href="#project?name=intake">核对四份原件 ↗</a></div>
+ <a class="gh-visual" href="#project?name=intake"><img src="./assets/brand/intake-check.webp" width="1386" height="932" alt="初诊交接实测，打开两份初诊单对照工作范围"></a>
+ </article>
  ${['field','gfd'].map(k=>`<article class="in-house project-entry">${portfolioCard(k)}</article>`).join('')}
- <div class="own-trust"><div><h2>哪些内容可以亲手验证？</h2><p>项目页可以重放典型操作。点击操作原型，可自行录入虚构走访记录，或在业务工具箱中切换 11 项计算模块、检查异常并导出。此处展示内部程序，未使用客户业务数据。</p></div><a href="#demo" class="btn ghost">查看工具目录</a></div>
+ <div class="own-trust"><div><h2>哪些内容可以亲手验证？</h2><p>可以对照四份初诊单，录入一条虚构走访记录，或在业务工具箱的 11 个模块中检查异常、导出结果。三个演示均未使用客户业务数据。</p></div><a href="#demo" class="btn ghost">查看工具目录</a></div>
  </div>${cta()}`
 }
 const metric=c=>`<div class="story-number${c.id==='inventory'?' long-numeric':''}"><b>${c.metric}</b><span>${c.unit}</span></div>`

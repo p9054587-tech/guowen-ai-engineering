@@ -1,28 +1,31 @@
 # 国文信息科技 · 企业 AI 工程与 FDE 驻场交付
 
-东莞市国文信息科技有限公司为制造、外贸与服务团队开发企业 AI 应用。工程师从一张工单开始，和经办人一起梳理数据、搭建原型，再用留出的样本核对结果和工时。
+**官网第 12 版**　[15 个专题与 40 个案例](docs/applications.md) · [下载互动介绍](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/company.html) · [九页企业介绍](public/company.pdf) · [65 秒看四个案例](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/brand/field-demo.mp4)
 
-**[下载互动介绍（含 40 个应用）](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/company.html)** · [企业介绍 PDF](public/company.pdf) · [按业务找案例](docs/applications.md) · [行业应用与试点手册](public/field-guide.pdf)
+东莞市国文信息科技有限公司为企业开发工程模型、服务网站和业务工具。驻场工程师和经办人一起看工单，选出最容易出错的一步，做成可以操作的原型，再用同一批样本核对错误率和处理时间。
 
-![国文信息科技官网首页](docs/home.png)
+![国文信息科技第 12 版官网首页](docs/home.png)
 
-## 如何使用第 7 版
+## 先试一个业务问题
 
-- **给决策人**　下载六页企业介绍，了解数据接入、业务智能体、知识与文档、流程自动化、私有化部署五类服务的范围与参考预算。
-- **给业务团队**　将互动介绍保存为 HTML 文件并用桌面浏览器打开。可以试用 40 个独立应用，测算适合本企业的场景，再保存初诊单。离线文件不会提交预约。
-- **给技术团队**　本地启动后，在“全球对标研究”查看 40 家组织的公开资料与 8 个重点项目，在“行业案例”查看逐项工作流、九页案例册、交接明细与横竖版演示。
+六件器材发出，六件回来。仓库为什么还不能销单？用浏览器打开下载的 **[巡展器材回箱核对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-26.html)**，选「同数换机身」。回程记录里多了 CM-48，原来发出的 CM-41 却没有回来。再点「核回原件」，看箱位和复扫记录能否一一对应。
 
-## 先试一笔
+| 形式 | 现场问题 | 下载互动作品 | 资料 |
+|---|---|---|---|
+| 三维模型 | 外盒比样品宽 6 毫米，为什么还装不下？ | [抽拉盒结构设计台](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-01.html) | [案例册](public/briefs/gw-01.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-01.mp4) |
+| 工程图台 | 从电路板上找回漏掉的 R3 | [电路板上的漏料定位](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-02.html) | [案例册](public/briefs/gw-02.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-02.mp4) |
+| 服务网站 | 客户来找蓝牙驱动，客服先要了一张照片 | [打印机连接向导](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-08.html) | [案例册](public/briefs/gw-08.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-08.mp4) |
+| 业务工具 | 六件器材全回来了，怎么还少了一台相机？ | [巡展器材回箱核对](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/showroom/gw-26.html) | [案例册](public/briefs/gw-26.pdf) · [短片](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/assets/reel/gw-26.mp4) |
 
-下载[物料版本差异台](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/products/gw-22.html)，用浏览器打开文件，选择「操作说明」里的「试一笔」。用两份重新排过序的 BOM，检查换行、换料和增删的区别。切到「交接明细」查看原表行号，勾选「只列已核对」可以检查人工复核是否完成。
+完整的[案例目录](docs/applications.md)收录 8 套三维模型、14 套工程图台、10 个服务网站和 8 套业务工具。每例另有可导入文件的配套程序、Excel 样表和流程图。也可以查阅[行业应用与试点手册](public/field-guide.pdf)。
 
-| 业务问题 | 阅读案例 | 下载程序 |
-| --- | --- | --- |
-| 图纸是 B 版，模型是 C 版，能交给加工人员吗？ | [图纸版次锁](public/briefs/gw-11.pdf) | [HTML](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/products/gw-11.html) |
-| 展品一件没少，回来的还是原件吗？ | [往返核销](public/briefs/gw-26.pdf) | [HTML](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/products/gw-26.html) |
-| 只改礼盒里的蓝卡，其他物料沿用哪版？ | [礼盒版本树](public/briefs/gw-36.pdf) | [HTML](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/products/gw-36.html) |
+## 转发与试用
 
-程序支持 Excel、CSV 和本地进度文件。每个程序内置五条虚构样本，支持人工复核、退回、补正和明细导出。关闭前请保存进度。浏览器内处理的数据不会上传到企业系统。
+- **给业务负责人**　下载[独立互动介绍](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/company.html)，保存为 HTML 后用桌面浏览器打开。文件内含 40 件作品、40 个配套程序和初诊估价，离线使用时不会提交预约。
+- **给现场团队**　例如[演出与展运专题](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/series/s09.html)，可以依次检查光束覆盖、灯具地址冲突和撤场器材。另有[手机阅读版](public/series/s09.pdf)。
+- **给采购与工程团队**　[初诊单交接实验](https://github.com/zhugeliangzhugeliang95-lang/guowen-ai-engineering/raw/refs/heads/main/public/intake.html)用四份模拟预约，分别改变联系人和交付范围，核对工程师收到的文件与预算。附[两页对照说明](public/intake.pdf)。
+
+行业案例由国文独立开发，使用企业公开资料和虚构工单。样本结果不代表客户上线业绩。五项 AI 工程能力的估价按首期范围计算，正式报价需核实数据、接口与验收标准。
 
 ## 启动官网
 
@@ -51,6 +54,9 @@ npm start -- --port 8746
 
 ### 维护与离线演示
 
+- [案例故事](public/data/field-stories.js)、[互动作品](public/src/studio/catalog.js)和[专题顺序](public/data/series.js)使用相同的案例编号。修改后分别运行 `node scripts/studio-check.mjs` 和 `node scripts/series-check.mjs`。更新独立作品可运行 `node scripts/studio.mjs`。
+- 初诊单对照演示使用四份模拟样本。运行 `node scripts/intake-check.mjs` 验证文件与预算，`node scripts/build-intake.mjs` 可生成独立演示。请只使用合成测试数据。
+
 - `public/src/solutions` 定义 40 套业务规则。`public/src/products` 负责批量检查、补正前后对比和交接明细。
 - 修改规则后执行 `node scripts/products.mjs` 重新编译独立程序和样本明细，使用 `node scripts/flows.mjs` 更新流程图。修改演示相关内容时同步更新截图、短片和介绍文件。
 - `node scripts/offline.mjs` 生成离线版。完整保留 `out/离线官网` 文件夹，用浏览器打开其中的 `index.html`。
@@ -61,6 +67,6 @@ npm start -- --port 8746
 
 40 家企业是公开业务研究对象。国文独立开发了这些应用，演示使用虚构数据，未接入相应企业的生产系统。案例不代表客户委托、验收、背书或经营业绩。现场试点需另行确认范围、权限及验收口径。
 
-走访工作台与 GFD 工具箱属于内部自研项目，公开展示使用合成样本。第三方标杆栏目单列原始资料与引用范围。照片用于解释产品与工序，不作为企业现场实证。外部网页可能调整访问方式。
+初诊单交接、走访工作台和 GFD 工具箱是国文自研项目，公开演示使用合成样本。第三方标杆栏目单列原始资料与引用范围。照片用于解释产品与工序，不作为企业现场实证。外部网页可能调整访问方式。
 
 第三方作品的许可和来源见[素材清单](docs/credits.md)与站内「作品与来源」。项目公开供浏览，国文品牌标志及自有内容未随仓库另行授予开源许可。

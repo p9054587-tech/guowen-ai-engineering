@@ -57,16 +57,18 @@ export const rangeText=(r,u=' 万元')=>r.join('–')+u
 export const duration=r=>rangeText(r,' 周')
 export const technologies={excel:'从 Excel 样表导入',feishu:'从飞书多维表格只读取数',wechat:'从企微工单导出文件取数',ding:'从钉钉审批导出文件取数',kingdee:'从金蝶只读报表取数',yonyou:'从用友只读报表取数',erp:'从 ERP 只读副本取数',crm:'从 CRM 线索副本取数',internal:'从自建系统沙箱取数',paper:'扫描纸单并人工核对识别结果',none:'先设计一份最小采集表'}
 // Estimate only the first scenario. No implied platform, hardware or deployment guarantees.
-export function planFor({issues,systems:stack,scale}){
+export function planFor({issues,systems:stack,scale,compact=false}){
  const list=issues.map(byNeed)
  if(!list.length||list.some(n=>!n))return null
  const first=list[0],product=byOffer(first.offer)
  const privateOnly=issues.includes('privacy')&&first.id!=='privacy'
  const join=stack.length>1&&product.id!=='data'&&product.id!=='gateway'
  const access=['medium','large'].includes(scale)
- const increments=[...(join?[['第二个系统的数据映射',.5,1,1]]:[]),...(access?[['跨岗位权限和复测',.5,1.5,1]]:[])]
+ const possible=[...(join?[['第二个系统的数据映射',.5,1,1]]:[]),...(access?[['跨岗位权限和复测',.5,1.5,1]]:[])]
+ const narrow=compact===true&&possible.length>0
+ const increments=narrow?[]:possible
  const amount=product.range.map((v,i)=>increments.reduce((n,row)=>n+Number(row[i+1]),v))
  const weeks=product.weeks.map((v,i)=>v+(i?increments.reduce((n,row)=>n+Number(row[3]),0):0))
- return {first,product,amount,weeks,increments,privateOnly,second:list[1],later:list[2]}
+ return {first,product,amount,weeks,increments,possible,narrow,join,access,privateOnly,second:list[1],later:list[2]}
 }
 

@@ -9,7 +9,7 @@
   return new Blob([raw],{type:types[file.split('.').pop()]})
  }
  const load=p=>{
-  if(!/^\.\/(?:assets\/(?:film|screen|workflow|app|editorial)\/gw-\d\d(?:-[vh])?\.(?:mp4|webp|svg)|assets\/brand\/guowen-light\.svg|(?:products|examples)\/gw-\d\d\.html|briefs\/gw-\d\d\.pdf|company\.(?:html|pdf)|field-guide\.pdf)$/.test(p))return Promise.reject(new Error('未知演示文件'))
+  if(!/^\.\/(?:assets\/(?:film|reel|screen|workflow|app|editorial|showroom|scenes)\/gw-\d\d(?:-[vh12])?\.(?:mp4|webp|svg)|assets\/brand\/(?:field-demo\.mp4|guowen-light\.svg)|(?:products|examples|showroom)\/gw-\d\d\.html|briefs\/gw-\d\d\.pdf|(?:company|intake)\.(?:html|pdf)|series\/s(?:0[1-9]|1[0-5])\.(?:html|pdf)|field-guide\.pdf)$/.test(p))return Promise.reject(new Error('未知演示文件'))
   if(pending.has(p))return pending.get(p).promise
   const script=document.createElement('script')
   const promise=new Promise((resolve,reject)=>{

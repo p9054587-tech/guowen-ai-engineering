@@ -67,7 +67,7 @@ export function recommend(data,question=''){
  return {...plan,pilot,next,nextLine,example,primary,main,refs,
   header:[industries[data.industry],team.label,refs.join('、')].join('　/　'),
   context:[team.scope,team.owner].join('，')+'。'+sectors[data.industry].guard+'。',
-  strategy:main+'，'+pilot.focus+'。先比较'+pilot.metric+'，再决定是否扩展到其他团队。',
+  strategy:main+'。经办人复做同一批样本，前后都记录'+pilot.metric+'。',
   boundary:product.limit+(plan.privateOnly?' 仅用脱敏副本试验，内网部署需单列预算。':''),
   why:pilot.limit
  }

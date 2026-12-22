@@ -1,6 +1,10 @@
+import {simple,capabilityLead,bindCraft,departmentsIndex} from './capabilities.js'
+import {tryCapability,bindLab} from './capability-labs.js'
+import {piece} from './studio/selection.js'
 import {icon,$,$$,esc,caseUrl} from './common.js'
 import {byOffer,offers,rangeText,duration} from '../data/offers.js'
-import {projects} from './models.js'
+import {projects,findCase} from './models.js'
+import {estimateWork} from './studio/estimate.js'
 export const sectionTag=(en)=>`<p class="field-kicker" lang="en">${en}</p>`
 export const consultUrl=(id='',offer='',channel='')=>'#diagnosis?'+new URLSearchParams(Object.fromEntries(Object.entries({case:id,solution:offer,reply:channel}).filter(([,v])=>v)))
 export const phone='18925589564'
@@ -12,7 +16,7 @@ const glyph=[
 'M4 9a8 8 0 0 1 15-1l1 2m0-6v6h-6m6 5a8 8 0 0 1-15 1l-1-2m0 6v-6h6',
 'M12 2 3 6v5q0 6 9 11 9-5 9-11V6zM8 12l3 3 5-6']
 const mark=i=>`<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="${glyph[i]}"/></svg>`
-export const menu=()=>`<div class="offer-menu">${offers.map((o,i)=>`<a href="#solutions?solution=${o.id}" class="offer-tile">${mark(i)}<div><small>${o.en}</small><h3>${o.name}</h3><p>${o.line}</p></div><div class="tile-cost"><span>${rangeText(o.range)}　·　${duration(o.weeks)}</span><span>查看范围与估价</span></div></a>`).join('')}</div>`
+export const menu=()=>`<div class="offer-menu">${offers.map((o,i)=>`<a href="#solutions?solution=${o.id}" class="offer-tile">${mark(i)}<div><small>${o.name}</small><h3>${simple[o.id][0]}</h3><p>${simple[o.id][1]}。</p></div><div class="tile-cost"><span>${rangeText(o.range)}　·　${duration(o.weeks)}</span><span>查看范围与估价</span></div></a>`).join('')}</div>`
 export const designFlow=(nodes,label='方案架构图')=>`<ol class="map-flow" aria-label="${esc(label)}">${nodes.map((s,i)=>`<li>${icon(['sheet','layers','scan','check','save'][i%5],24)}<span>${esc(s)}</span></li>`).join('')}</ol>`
 function gateway(){
  return `<section class="gateway"><div><h2>这次调用能通过吗？</h2><p>调整一次请求，查看模型网关如何拦截越权或超额调用。演示在本机执行规则，不会连接模型。</p></div>
@@ -35,18 +39,22 @@ export function bindGate(){
  f.oninput=update;update()
 }
 export function solutions(p){
+ const w=findCase(p.get('work'))
+ if(w)return {...estimateWork(w),scrollTarget:p.get('part')==='contact'?'#piece-contact':''}
  const o=byOffer(p.get('solution'))
  const content=o?`<section class="wrap detail-offer">
  <div class="trail"><a class="inline" href="#solutions">全部核心能力</a><span>${o.short}</span></div>
- <header>${sectionTag(o.en)}<h1>${o.name}</h1><p class="lead">${o.problem}</p></header>
+ <header>${sectionTag(o.en)}<h1>${simple[o.id][0]}</h1><strong class="o-tech">${o.name}　·　${simple[o.id][1]}</strong><p class="lead">${o.problem}</p></header>
  <div class="cost-head"><div><span>首期参考预算</span><b>${rangeText(o.range)}</b></div><div><span>预计实施周期</span><b>${duration(o.weeks)}</b></div><div><p>${o.scope}</p><small>按单项试点估算，正式报价取决于样本和接口。</small></div></div>
- <div class="link-group"><a class="btn accent" href="#diagnosis?solution=${o.id}">测算我的方案</a><a class="btn ghost" href="${consultUrl('',o.id,'form')}">预约演示与报价</a></div>
+ <div class="link-group"><a class="btn accent" href="#diagnosis?solution=${o.id}">测算我的方案</a><a class="btn ghost" href="${consultUrl('',o.id,'form')}">预约演示与报价</a><a class="inline" href="#delivery?part=assure&solution=${o.id}">查看这项工程的验收表</a></div>
+ ${o.id==='gateway'?gateway():tryCapability(o)}
  <section class="offer-steps"><h2>系统如何工作</h2>${designFlow(o.nodes)}</section>
  <div class="scope-list">${[['准备材料',o.input],['项目交付',o.items.join('、')+'。'],['验收方式',o.accept],['费用边界',o.limit]].map(([k,v])=>`<div><h3>${k}</h3><p>${v}</p></div>`).join('')}</div>
- ${o.id==='gateway'?gateway():`<h2>看看实际操作</h2><div class="trial-list">${o.examples.map(n=>projects[n-1]).map(c=>`<a href="${caseUrl(c.id)}"><small>${c.industry} · 可交互 Demo</small><b>${c.m.title}</b><p>${c.m.question}</p></a>`).join('')}</div>`}
+ ${o.id==='gateway'?'':`<h2>可以从这些场景开始</h2><div class="trial-list">${o.examples.map(n=>projects[n-1]).map(c=>`<a href="${caseUrl(c.id)}"><small>${c.industry} · 可交互 Demo</small><b>${piece(c).title}</b><p>${piece(c).context}</p></a>`).join('')}</div>`}
  <div class="learn-more"><a class="inline" href="#benchmarks?module=${o.id}">阅读 ${o.bench.join('、')} 等技术路线研究</a>${contactRow('',o.id)}</div>
- </section>`:`<section class="wrap solutions-top">${sectionTag('Solutions')}<h1>核心能力</h1><p class="lead">从一个岗位、一条流程开始。选一项查看工程范围、样本要求和参考预算。</p>
- ${menu()}<p class="price-note">人民币工程预算按单项试点估算，基础设施、平台许可及持续用量另计。正式报价在确认数据、接口和验收标准后提供。</p>
- <div class="learn-more"><a class="inline" href="#services">浏览 7 类 26 项专项服务</a><a class="btn accent" href="#diagnosis">免费测算企业 AI 改造方案</a></div></section>`
- return {html:content,title:o?.name||'核心能力',bind:bindGate}
+ </section>`:`${capabilityLead(['0','1','2','3'].includes(p.get('craft'))?Number(p.get('craft')):0)}
+ <section class="offer-zone" id="engineering"><div class="wrap solutions-top">${sectionTag('Enterprise AI')}<h2>五类 AI 工程</h2><p class="lead">需要和现有系统一起工作时，从下面选一条流程。点击每一项，都能先试一个例子。</p>
+ ${menu()}<p class="price-note">预算只含单项试点工程。模型用量、机器人许可、服务器与持续维护另计。</p>
+ <div class="learn-more"><a class="inline" href="#services">浏览 7 类 26 项专项服务</a><a class="btn accent" href="#diagnosis">免费测算企业 AI 改造方案</a></div></div></section>${departmentsIndex()}`
+ return {html:content,title:o?.name||'核心能力',scrollTarget:!o&&p.get('part')==='engineering'?'#engineering':'',bind(){bindGate();bindLab();bindCraft()}}
 }
