@@ -71,7 +71,7 @@ export function library(p){
  const open=['city','sector','pain','capability','order','cap'].some(k=>p.get(k))
  return `<section class="works-catalog industry-library"><div class="wrap catalog">
  <div class="collection-head show-intro">
-   <div class="collection-name"><h1>行业案例</h1><button type="button" data-brief-film aria-haspopup="dialog">${icon('play',15)}65 秒看四个案例</button></div>
+   <div class="collection-name"><h1>行业案例</h1><button type="button" data-brief-film aria-haspopup="dialog">${icon('play',15)}65 秒看四个案例</button><a class="inline" href="#show?part=works">连续播放 40 件作品</a></div>
    <div><p>40 个行业场景，80 件可运行的作品。</p>
    <small>企业背景来自公开资料，岗位和订单为模拟。</small><a class="sets-gate" href="#cases?view=sets">按业务看 15 个专题 ↗</a></div>
  </div>

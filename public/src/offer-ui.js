@@ -43,7 +43,7 @@ export function solutions(p){
  if(w)return {...estimateWork(w),scrollTarget:p.get('part')==='contact'?'#piece-contact':''}
  const o=byOffer(p.get('solution'))
  const content=o?`<section class="wrap detail-offer">
- <div class="trail"><a class="inline" href="#solutions">全部核心能力</a><span>${o.short}</span></div>
+ <div class="trail"><a class="inline" href="#solutions">全部核心能力</a><span>${o.short}</span><a class="inline" href="#show?scene=${o.id}">看这一项的动画</a></div>
  <header>${sectionTag(o.en)}<h1>${simple[o.id][0]}</h1><strong class="o-tech">${o.name}　·　${simple[o.id][1]}</strong><p class="lead">${o.problem}</p></header>
  <div class="cost-head"><div><span>首期参考预算</span><b>${rangeText(o.range)}</b></div><div><span>预计实施周期</span><b>${duration(o.weeks)}</b></div><div><p>${o.scope}</p><small>按单项试点估算，正式报价取决于样本和接口。</small></div></div>
  <div class="link-group"><a class="btn accent" href="#diagnosis?solution=${o.id}">测算我的方案</a><a class="btn ghost" href="${consultUrl('',o.id,'form')}">预约演示与报价</a><a class="inline" href="#delivery?part=assure&solution=${o.id}">查看这项工程的验收表</a></div>

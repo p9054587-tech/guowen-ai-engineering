@@ -23,7 +23,7 @@ const app=home(),intro=(await file('company.html')).toString()
 assert.equal(offers.length,5)
 assert.equal(new Set(featured).size,6)
 assert.equal((app.match(/class="impact"/g)||[]).length,6)
-assert.equal((app.match(/class="offer-tile"/g)||[]).length,5)
+assert.equal((app.match(/class="offer-chapter"/g)||[]).length,5)
 for(const item of ['Engineering the AI-Native Enterprise','重新构建','企业的工作方式','免费测算企业 AI 改造方案','浏览 40+ 行业落地案例','72 小时'])assert(app.includes(item),item)
 for(const o of offers){
  const content=solutions(new URLSearchParams({solution:o.id})).html

@@ -8,6 +8,7 @@ const unit=v=>{const l=Math.hypot(...v)||1;return v.map(t=>t/l)}
 const normal=([a,b,c])=>unit(cross(sub(b,a),sub(c,a)))
 const rad=a=>a*Math.PI/180
 const fl=v=>+v.toFixed(3)
+const px=v=>Math.round(v*100)/100
 const eps=1e-6
 const shade=(c,t)=>'#'+c.slice(1).match(/../g).map(h=>Math.round(clamp(parseInt(h,16)*t,0,255)).toString(16).padStart(2,'0')).join('')
 export function solid(){
@@ -55,7 +56,9 @@ export function solid(){
   box(name+'_front',x,y,z+off,w,t,h-off,c);box(name+'_back',x,y+d-t,z+off,w,t,h-off,c)
   box(name+'_left',x,y+t,z+off,t,d-2*t,h-off,c);box(name+'_right',x+w-t,y+t,z+off,t,d-2*t,h-off,c)
  }
- function obj(filename,notes=''){
+ // Written out only when somebody saves the file. Turning a model on screen never needs this text.
+ const obj=(filename,notes='')=>({...file(filename+'.obj','','text/plain;charset=utf-8'),get body(){return wavefront(notes)}})
+ function wavefront(notes){
   const lines=['# GUOWEN TECH | independent design study | millimetres','# Sample geometry only. No production approval.','# '+notes.replace(/\n/g,' ')]
   const index=new Map(),groups=new Map()
   for(const {name,points,color} of faces){
@@ -71,7 +74,7 @@ export function solid(){
    groups.get(name).push('f '+pts.join(' '))
   }
   for(const [name,g] of groups)lines.push('o '+name,...g)
-  return file(filename+'.obj',lines.join('\n')+'\n','text/plain;charset=utf-8')
+  return lines.join('\n')+'\n'
  }
  return {faces,box,face,open,ring,obj}
 }
@@ -108,7 +111,7 @@ export function render(m,camera,{name,figure='01',caption='',dark=false,paper,gu
  const P=m.faces.flatMap(f=>f.points.map(project))
  const [l,t]=[0,1].map(i=>Math.min(...P.map(p=>p[i]))),[r,b]=[0,1].map(i=>Math.max(...P.map(p=>p[i])))
  const s=Math.min(maxWidth/(r-l||1),maxHeight/(b-t||1))
- const screen=p=>project(p).map((n,i)=>fl((n-(i?t+b:l+r)/2)*s+(i?262:450)))
+ const screen=p=>project(p).map((n,i)=>px((n-(i?t+b:l+r)/2)*s+(i?262:450)))
  const polys=ordered(m.faces.filter(f=>dot(w,f.n)>.00001))
  let defs=grad('surface',paper||(dark?['#142b49','#071425']:['#ecf3fa','#c5d6e6']))+'<radialGradient id="ground"><stop stop-color="#011830" stop-opacity=".36"/><stop offset="1" stop-color="#11253e" stop-opacity="0"/></radialGradient>'
  const inks=new Map()

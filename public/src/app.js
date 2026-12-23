@@ -4,7 +4,7 @@ import {refreshLinks,topic} from './topics.js'
 import {findCase} from './models.js'
 const main=$('#main'),header=$('.head'),menu=$('#menu'),mobile=$('#mobile'),quick=$('.quick'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
 $('#footer').innerHTML=navFooter()
-mobile.innerHTML=$('.main-nav').innerHTML+'<a href="#demo">工具演示</a><a href="#films">演示短片</a><a href="#cases?type=sample">轻量样板</a><a href="#cases?view=refs">作品与来源</a><a href="#delivery?part=booking">申请沟通</a>'
+mobile.innerHTML=$('.main-nav').innerHTML+'<a href="#cases">按行业查案例</a><a href="#solutions">范围与预算</a><a href="#demo">工具演示</a><a href="#films">演示短片</a><a href="#cases?type=sample">轻量样板</a><a href="#cases?view=refs">作品与来源</a><a href="#delivery?part=booking">申请沟通</a>'
 quick.innerHTML=`<a href="#cases">${icon('grid',17)}行业案例</a><a href="#cases?type=own">${icon('layers',17)}自研项目</a><a class="book" href="#diagnosis">免费初诊</a>`
 function toggle(on){menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'关闭导航':'打开导航');mobile.hidden=!on;header.classList.toggle('expanded',on)}
 menu.onclick=()=>toggle(mobile.hidden)
@@ -76,7 +76,10 @@ async function render(restore=false){
    const x=await import('./research.js')
    ;({html,title,bind,active,scrollTarget}=x.research(p))
   }else{const x=await import('./library.js');html=x.library(p);bind=()=>x.bindLibrary(p);title='行业应用案例'}
-  }else if(route==='films'){
+  }else if(route==='show'){
+  const x=await import('./show/page.js')
+  ;({html,title,bind,active}=await x.show(p))
+ }else if(route==='films'){
   const x=await import('./films.js')
   ;({html,title,bind,active}=x.cinema(p))
  }else if(route==='demo'){
@@ -102,7 +105,8 @@ async function render(restore=false){
  document.title=(html?title:'未找到页面')+' · 国文信息科技'
  for(const n of $$('.main-nav a,.quick a,#mobile a')){
   const target=(n.dataset.origin||n.getAttribute('href')).slice(1)
-  if(target===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')
+  // The films open first. Their detail pages keep the same item lit.
+  if(target===active||n.dataset.route===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')
  }
  currentTarget=scrollTarget
  refreshLinks(route,p)
@@ -122,7 +126,7 @@ async function render(restore=false){
   const work=workSelected||c
   primary.textContent='预约作品';primary.href='#solutions?work='+work.id+'&part=contact'
   if(mobileBook)mobileBook.href=primary.href
-  for(const a of $$('.main-nav a[href^="#delivery"],#mobile [data-pilot-link],.foot-nav a[href^="#delivery"]'))a.href='#delivery?case='+work.id+'&kind=work'
+  for(const a of $$('[data-pilot-link],.foot-nav a[href^="#delivery"]'))a.href='#delivery?case='+work.id+'&kind=work'
  }
  if(route==='solutions'&&findCase(p.get('work'))){const button=$('.quick .book');button.textContent='预约讨论';button.href=primary.href}
  $('.quick .book').onclick=route==='solutions'&&findCase(p.get('work'))?e=>{e.preventDefault();$('[data-book-piece]').click()}:null

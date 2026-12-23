@@ -228,7 +228,7 @@ function delivery(state,open,contact,p){
  const x=currentRef(state),route=part=>specialize('#delivery?part='+part+(c?'&kind=flow':''),state.source)
  const source=x
  return `<div class="wrap delivery"><div class="page-head intro-head"><div>${label('DELIVERY','前沿部署工程')}<h1>交付保障</h1></div>
- <p>FDE 工程师跟经办人一起做一笔业务，再由另一位同事独立复测。样本、差异和退回办法都要留记录。</p></div>
+ <p>FDE 工程师跟经办人一起做一笔业务，再由另一位同事独立复测。样本、差异和退回办法都要留记录。<a class="inline" href="#show?part=delivery">看动画，72 小时怎么走</a></p></div>
  ${source?`<div class="context-bar"><span>正在讨论　<a class="inline" href="${source.href}">${esc(source.name)}</a></span><a href="#delivery" class="inline">改选通用流程</a></div>`:''}
  <nav aria-label="交付与合作目录" class="delivery-links">${[['assure','验收表'],['pilot','72 小时试点'],['process','交付流程'],['data','数据与权限'],['modes','采购与交接'],['budget','投入测算'],['booking','预约沟通']].map(([k,t])=>`<a href="${route(k)}">${t}</a>`).join('')}</nav>
  ${assuranceHeader(route)}

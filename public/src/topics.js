@@ -24,14 +24,14 @@ export function topic(route,p){
  return job?'job='+job:''
 }
 export function specialize(link,ref){
- if(!ref)return link
+ if(!ref||link.startsWith('#show'))return link
  const [path,query='']=link.split('?')
  const parts=new URLSearchParams(query)
  if(['focus','job','case','solution'].some(k=>parts.has(k)))return link
  return path+(query?'?'+query+'&':'?')+ref
 }
 export function refreshLinks(route,p,ref=topic(route,p)){
- const scope='.nav-cta,#mobile [data-gw-book],#mobile a[href^="#delivery?part=booking"],.quick .book,.foot-nav a[href^="#delivery"],.foot-nav a[href^="#diagnosis"],.cta-strip a,.service-lead a,.main-nav a[href^="#delivery"],#mobile a[data-pilot-link],.main-nav a[href^="#diagnosis"],#mobile a[href^="#diagnosis"]'
+ const scope='.nav-cta,#mobile [data-gw-book],#mobile a[href^="#delivery?part=booking"],.quick .book,.foot-nav a[href^="#delivery"],.foot-nav a[href^="#diagnosis"],.cta-strip a,.service-lead a,a[data-pilot-link],.main-nav a[href^="#diagnosis"],#mobile a[href^="#diagnosis"]'
  document.querySelectorAll(scope).forEach(a=>{
    const raw=a.dataset.origin||a.getAttribute('href')
    a.dataset.origin=raw

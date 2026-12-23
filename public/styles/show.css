@@ -1,0 +1,187 @@
+/* The films. One lit bench, the picture behind, as little interface as possible in front. */
+.show{--gutter:max(var(--pad),calc((100vw - var(--max))/2));position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) auto;height:calc(100svh - var(--bar));min-height:500px;padding:clamp(16px,2.9svh,32px) var(--gutter) clamp(14px,2.4svh,26px);color:#f2f8ff;background:radial-gradient(ellipse 72% 74% at 50% 46%,#17375c,#0b1c33 56%,#060e1b);touch-action:pan-y}
+.show:fullscreen{height:100vh;--gutter:clamp(28px,4vw,90px)}
+.show-stage,.show-layer{position:absolute;inset:0}
+.show-stage{z-index:-1}
+.show-stage>svg{position:absolute}
+.show-art{width:100%;height:100%}
+.show-head{grid-area:1/1;min-width:0}
+.show-head h2{font-size:clamp(1.55rem,min(2.7vw,4.7svh),3.1rem);line-height:1.2;letter-spacing:-.015em}
+.show-head p{color:#a9c1da;font-size:clamp(.94rem,1.12vw,1.16rem);line-height:1.5;margin-top:.5em}
+.show-side{grid-area:1/2;display:flex;align-items:flex-start;gap:14px}
+.show-side nav{display:flex;gap:4px}
+.show-side nav a,.show-kinds button{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:5px;color:#b4c8de;font-size:1rem;white-space:nowrap;transition:background .2s,color .2s}
+.show-side nav a:hover,.show-kinds button:hover{color:#fff;background:#d5efff14}
+.show-side nav a[aria-current]{background:#e9f4ff;color:#0a2036;font-weight:600}
+.show-full{display:grid;place-items:center;width:44px;height:44px;border-radius:5px;color:#b4c8de}
+.show-full:hover{color:#fff;background:#d5efff14}
+.show-free{grid-area:2/1/3/3;margin-block:clamp(8px,1.8svh,20px)}
+.show-cue{grid-area:3/1/4/3;display:grid;place-items:center;text-align:center;text-wrap:balance;min-height:1.5em;color:#fff;font-size:clamp(1.2rem,min(1.95vw,3.4svh),2rem);font-weight:500;line-height:1.5;letter-spacing:-.01em}
+.show-cue span span,.show-head p span{display:inline-block}
+.show-bar{grid-area:4/1/5/3;display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);margin-top:clamp(12px,2.2svh,24px)}
+.show-bar .btn{flex:none}
+.show-toggle{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#e9f4ff;color:#0a2036;transition:background .2s,transform .2s var(--ease)}
+.show-toggle:hover{background:#fff;transform:scale(1.05)}
+.show-toggle svg{grid-area:1/1}
+.show-toggle svg:last-child{transform:translateX(1px)}
+.show.is-playing .show-toggle svg:last-child,.show:not(.is-playing) .show-toggle svg:first-child{display:none}
+/* Chapters: a name with its own running line. */
+.show-chapters{flex:1;min-width:0;display:flex;gap:clamp(10px,1.3vw,24px)}
+.show-chapters button{position:relative;flex:1;min-width:0;min-height:52px;text-align:left;color:#9db4cd;font-size:clamp(.94rem,1.08vw,1.12rem);white-space:nowrap;transition:color .2s}
+.show-chapters button:hover,.show-chapters button[aria-current]{color:#fff}
+.show-chapters button[aria-current]{font-weight:600}
+.show-chapters i{position:absolute;left:0;right:0;bottom:5px;height:4px;border-radius:2px;background:#d5e9ff2e;overflow:hidden}
+.show-chapters i:after,.show-thumbs i{content:'';display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:left}
+.show-chapters button[aria-current] i:after{transform:scaleX(var(--k,0))}
+/* Works run along one continuous slip. Its sprocket holes double as film perforations. */
+.show-thumbs{--hole:#0a1a2f;flex:1;min-width:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:4px}
+.show-thumbs::-webkit-scrollbar{display:none}
+.show-thumbs button{position:relative;flex:none;width:clamp(92px,8vw,136px);padding:11px 3px;filter:brightness(.6) saturate(.85);transition:filter .25s;background:radial-gradient(circle,var(--hole) 2.300px,transparent 2.800px) 0 1px/11px 9px repeat-x,radial-gradient(circle,var(--hole) 2.300px,transparent 2.800px) 0 calc(100% - 1px)/11px 9px repeat-x,var(--slip)}
+.show-thumbs button[data-kind="0"]{--slip:#f4f2e8}
+.show-thumbs button[data-kind="1"]{--slip:#f3c5cd}
+.show-thumbs button[data-kind="2"]{--slip:#f2db83}
+.show-thumbs button[data-kind="3"]{--slip:#c4e3ef}
+.show-thumbs img{aspect-ratio:5/3;height:auto;object-fit:cover}
+.show-thumbs button:hover{filter:brightness(.88)}
+.show-thumbs button[aria-current],.show-thumbs button:focus-visible{filter:none}
+.show-thumbs i{position:absolute;left:3px;right:3px;bottom:11px;height:5px;background:#e0402f}
+.show-thumbs button[aria-current] i{transform:scaleX(var(--k,0))}
+.show-thumbs button:focus-visible{outline-offset:-4px;outline-color:#0b63b8}
+.show-kinds{grid-area:1/2;align-self:end;display:flex;gap:2px;justify-content:flex-end}
+.show-works .show-side{align-self:start;justify-content:flex-end;padding-bottom:44px}
+.show-kinds button{font-size:.94rem;min-height:40px;padding:0 12px}
+.show-kinds button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px var(--ice);border-radius:0}
+.show-kinds a{flex:none;align-self:center;margin-left:14px;font-size:.94rem}
+/* A finished work lies on the bench like a lit sheet and throws its own colour around it. */
+.show-glow{position:absolute;inset:0;background:radial-gradient(ellipse 58% 62% at 50% 46%,var(--glow,#17375c),transparent 74%);opacity:.42}
+.show-sheet{position:absolute;overflow:hidden;border-radius:6px;background:var(--glow,#fff);box-shadow:0 30px 80px #01060dc9,0 3px 10px #01060d8c}
+.show-page svg{display:block}
+.show-sheet:not(.is-web) .show-page,.show-sheet:not(.is-web) .show-page>svg{width:100%;height:100%}
+.show-sheet.is-web{background:#fff}
+.show-sheet.is-web .show-page{transform-origin:0 0}
+.show-page>.st-web{min-height:var(--page,0);display:flex;flex-direction:column}
+.show-page>.st-web>.web-paper{flex:1}
+.show-hand{position:absolute;left:0;top:0;width:30px;height:38px;transform-origin:0 0;opacity:0;filter:drop-shadow(0 3px 5px #01060d73)}
+.show-hand i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:3px solid #1479c9;opacity:calc((1 - var(--press,0))*min(1,var(--press,0)*30));transform:scale(calc(.3 + var(--press,0)*1.1))}
+.show-more{padding-block:34px 60px;display:grid;grid-template-columns:auto 1fr;gap:14px 40px;align-items:baseline}
+.show-more nav{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:1.05rem}
+.show-more>p{text-align:right;font-size:.94rem;color:#a4b8cc}
+.show-words{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px}
+.show-words summary{width:fit-content;min-height:44px;display:flex;align-items:center;color:#c7d6e6;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#a5abb38c}
+.show-words ol{list-style:none;padding:0;columns:2 340px;column-gap:56px;margin-top:10px}
+.show-words li{break-inside:avoid;padding:12px 0}
+.show-words h3{font-size:1.08rem;letter-spacing:0}
+.show-words h3 a:hover{color:var(--ice)}
+.show-words p{font-size:1rem;line-height:1.75}
+.show-home{height:min(calc(100svh - var(--bar)),860px);border-bottom:1px solid var(--rule);scroll-margin-top:-18px}
+.show-home .show-side{align-items:center}
+/* The film has its own button, so the shortcut bar steps aside as it does on the homepage. */
+body[data-page=show] .quick{display:none}
+body[data-page=show]{padding-bottom:0}
+@media(max-height:660px) and (min-width:701px){
+ .show-thumbs button{width:88px}.show-toggle{width:46px;height:46px}.show-bar .btn{min-height:44px}
+}
+@media(max-width:960px){
+ .show-side nav a{padding:0 11px}
+ .show-works{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+ .show-works .show-side{padding-bottom:0}
+ .show-kinds{grid-area:2/1/3/3;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:4px 0 0 -12px}
+ .show-works .show-free{grid-area:3/1/4/3}
+ .show-works .show-cue{grid-area:4/1/5/3}
+ .show-works .show-bar{grid-area:5/1/6/3}
+}
+@media(max-width:700px){
+ /* With its own bars open, a phone browser shows about 660 of 844 pixels. Picture, caption and
+    controls claim that room. Only the button below them may start past the edge. */
+ .show{--fit:644px;height:auto;min-height:max(calc(var(--fit) - 70px),calc(100svh - var(--bar)),min(var(--fit),calc(100svh + 7px)));grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);padding:8px var(--gutter) 14px}
+ .show-side,.show-works .show-side{grid-area:1/1;margin-inline:-8px;justify-content:space-between}
+ .show-side nav a{font-size:.94rem;padding:0 10px}
+ .show-head{grid-area:2/1;margin-top:6px}
+ .show-head h2{font-size:clamp(1.4rem,6.4vw,2rem)}
+ .show-head p{font-size:.94rem;margin-top:.1em}
+ .show-free{grid-area:3/1;margin-block:8px}
+ .show-cue{grid-area:4/1;font-size:1.07rem;min-height:3em}
+ .show-bar{grid-area:5/1;flex-wrap:wrap;gap:10px 12px;margin-top:8px}
+ .show-bar .btn{flex:1}
+ .show-toggle{width:48px;height:48px}
+ .show-chapters,.show-thumbs{flex:1 1 calc(100% - 60px);margin-right:calc(-1*var(--gutter))}
+ .show-chapters{overflow-x:auto;scrollbar-width:none;gap:16px;padding-right:var(--gutter)}
+ .show-chapters button{flex:1 0 auto;min-height:48px;font-size:.94rem}
+ .show-thumbs{border-radius:4px 0 0 4px}
+ .show-thumbs button{width:98px}
+ .show-works{--fit:652px;grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
+ .show-works .show-head{grid-area:2/1}
+ .show-kinds{grid-area:3/1;margin:2px calc(-1*var(--gutter)) 0;padding-inline:calc(var(--gutter) - 10px)}
+ .show-kinds button{min-height:44px;padding:0 10px}
+ .show-works .show-free{grid-area:4/1}
+ .show-works .show-cue{grid-area:5/1}
+ .show-works .show-bar{grid-area:6/1}
+ .show-more{grid-template-columns:1fr;padding-block:26px 40px}
+ .show-more>p{text-align:left}
+}
+@media(max-width:700px) and (max-height:708px){.show-ability .show-head p,.show-delivery .show-head p{display:none}}
+/* Homepage: the pilot in a smaller window, and cards that take turns. */
+.show-price{flex:none;display:grid;text-align:right;color:#a9c1da;font-size:.94rem;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap}
+.show-price b{color:#eaf5ff;font-size:1rem}
+.showcase-grid .work-art img{object-position:left center}
+.show-next{padding-block:22px 26px}
+.show-clip{--gutter:clamp(16px,1.8vw,30px);height:clamp(460px,42vw,620px);min-height:0;border-radius:8px;padding-block:14px}
+.show-clip .show-free{grid-area:1/1/3/3;margin-block:4px 8px}
+.show-clip .show-cue{font-size:clamp(1.1rem,1.35vw,1.4rem)}
+.show-clip .show-bar{gap:18px;margin-top:10px}
+.show-clip .show-toggle{width:46px;height:46px}
+.show-clip .show-chapters{gap:12px}
+.show-clip .show-chapters button{font-size:.94rem}
+.fde-spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:5%}
+.fde-spot .link-group{margin-top:32px;gap:16px 26px}
+.block-heading .tour-side{display:flex;align-items:center;gap:22px;max-width:none;width:auto}
+.tour-side p{font-size:1.02rem}
+.tour-side p span{display:inline-block}
+.tour-side .btn{flex:none}
+.live-caption{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:18px 20px 20px}
+.live-caption h3{font-size:clamp(1.12rem,1.35vw,1.5rem);letter-spacing:-.01em}
+.live-caption p{flex:none;color:#8fe3ff;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.impact.is-live{border-color:#7ae5ffb8}
+[data-live]>i{position:absolute;z-index:3;left:0;right:0;bottom:0;height:4px;background:var(--ice);transform:scaleX(0);transform-origin:left}
+.is-live [data-live]>i{transform:scaleX(var(--k,0))}
+.show-preview{z-index:2;background:#0b1c33}
+.show-preview .show-glow{display:none}
+.show-preview .show-sheet{border-radius:0;box-shadow:none}
+@media(max-width:1100px) and (min-width:701px){.show-price{display:none}}
+@media(max-width:1100px) and (min-width:961px){.show-kinds a{display:none}}
+@media(max-width:960px){.fde-spot{grid-template-columns:minmax(0,1fr);gap:32px}.show-clip{height:min(62vw,560px);min-height:440px}}
+@media(max-width:700px){
+ .show-price{text-align:left}
+ .show-home .show-side{display:none}
+ .show-home .show-head{grid-area:1/1/3/2}
+ .show-clip{height:auto;min-height:560px;margin-inline:calc(-1*var(--pad));border-radius:0;--gutter:var(--pad)}
+ .show-clip .show-cue{grid-area:4/1;min-height:3em}
+ .show-clip .show-free{grid-area:3/1}
+ .block-heading .tour-side{width:100%;justify-content:space-between}
+ .live-caption{padding:15px 16px 17px}
+}
+/* Two buttons side by side left five pixels around their text on common phones. */
+@media(max-width:430px) and (min-width:361px){
+ .flow-cta{grid-template-columns:1fr;gap:10px;width:max-content}
+ .flow-cta .btn{padding-inline:24px;font-size:1rem;letter-spacing:0}
+}
+/* A phone on its side: the picture takes the middle, title and pages stand beside it. */
+@media(max-height:480px) and (orientation:landscape){
+ :root{--bar:54px}
+ .show,.show-works{height:max(286px,calc(100svh - var(--bar)));min-height:0;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr) auto;padding-block:8px}
+ .show .show-head,.show .show-side{grid-area:1/1;align-self:start;margin:0;padding:0}
+ .show .show-side{grid-area:1/2;flex-direction:column;align-items:flex-end;gap:0}
+ .show-side nav{display:grid;justify-items:end}
+ .show-side nav a{min-height:40px}
+ .show-head h2{max-width:7em;font-size:1.1rem;text-wrap:balance}
+ .show-head p,.show-kinds{display:none}
+ .show .show-free{grid-area:1/1/2/3;margin-block:0 4px}
+ .show .show-cue{grid-area:2/1/3/3;min-height:1.5em;font-size:1.05rem}
+ .show .show-bar{grid-area:3/1/4/3;flex-wrap:nowrap;margin-top:4px}
+ .show-toggle{width:44px;height:44px}
+ .show-bar .btn{flex:none;min-height:44px}
+ .show-chapters,.show-thumbs{flex:1;margin-right:0}
+ .show-chapters button{min-height:44px}
+ .show-thumbs button{width:74px;padding-block:9px}
+ .show-price{display:none}
+}

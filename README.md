@@ -57,6 +57,7 @@ npm start -- --port 8746
 - [案例故事](public/data/field-stories.js)、[互动作品](public/src/studio/catalog.js)和[专题顺序](public/data/series.js)使用相同的案例编号。修改后分别运行 `node scripts/studio-check.mjs` 和 `node scripts/series-check.mjs`。更新独立作品可运行 `node scripts/studio.mjs`。
 - 初诊单对照演示使用四份模拟样本。运行 `node scripts/intake-check.mjs` 验证文件与预算，`node scripts/build-intake.mjs` 可生成独立演示。请只使用合成测试数据。
 
+- `public/src/show` 是三段自动播放的演示，分别讲核心能力、40 件作品和 72 小时试点。画面由程序按时间实时绘制，没有录制视频。作品动画直接驱动互动作品的计算，修改作品或字幕后运行 `node scripts/show-check.mjs`，核对画面、数字与结论是否一致。
 - `public/src/solutions` 定义 40 套业务规则。`public/src/products` 负责批量检查、补正前后对比和交接明细。
 - 修改规则后执行 `node scripts/products.mjs` 重新编译独立程序和样本明细，使用 `node scripts/flows.mjs` 更新流程图。修改演示相关内容时同步更新截图、短片和介绍文件。
 - `node scripts/offline.mjs` 生成离线版。完整保留 `out/离线官网` 文件夹，用浏览器打开其中的 `index.html`。

@@ -27,7 +27,7 @@ function chosen(i){
 export const capabilityLead=(start=0)=>`<section class="wrap capability-lead">
  <div class="cap-left"><span class="field-kicker">核心能力</span><h1>想先做什么？</h1><p>一款产品，可以从配置模型做起。一个部门，可以先解决每天重复的一件事。</p>
  <div class="cap-choices" role="group" aria-label="选择要交付的成果">${choices.map(([n,k],i)=>`<button type="button" aria-controls="service-art" data-craft="${i}" aria-pressed="${i===start}"><span>0${i+1}</span>${k}</button>`).join('')}</div>
- <div class="jump-list"><a class="inline" href="#solutions?part=engineering">五类 AI 工程与预算</a><a class="inline" href="#about?part=people">看团队手艺</a></div></div>
+ <div class="jump-list"><a class="inline" href="#show">看五种能力的动画</a><a class="inline" href="#solutions?part=engineering">五类 AI 工程与预算</a><a class="inline" href="#about?part=people">看团队手艺</a></div></div>
  <div id="service-art" aria-live="polite">${chosen(start)}</div>
  </section>`
 export function bindCraft(){
@@ -37,9 +37,6 @@ export function bindCraft(){
   const art=$('#service-art');art.innerHTML=chosen(i)
   if(innerWidth<800&&art.getBoundingClientRect().top>innerHeight*.72)art.scrollIntoView({block:'nearest'})
  })
-}
-export function workLinks(){
- return `<div class="actual-links">${choices.map(([n,name],i)=>`<a href="#solutions?craft=${i}">${name}</a>`).join('')}<a href="#services">26 项专项服务</a></div>`
 }
 export function departmentsIndex(){
  return `<section class="wrap department-guide"><div><h2>按部门找服务</h2><p>七类工作，26 份服务清单。点开可看要准备的材料、交付样本和需要人工把关的地方。</p><a href="#services" class="inline">浏览全部专项服务</a></div><div>${departments.map(([key,title,prompt,pic,ids])=>`<details name="department"><summary>${title}<span>${ids.length} 项 ${icon('plus',18)}</span></summary><div>${ids.map(id=>`<a href="#services?job=${id}">${serviceBy(id).name}</a>`).join('')}</div></details>`).join('')}</div></section>`

@@ -45,7 +45,7 @@ async function verifyAsset(k,domain='',min=100){
 function valid(s,where){
  assert(s&&!/(undefined|NaN|Infinity|\[object Object\]|turn\d+(?:view|search)|file:\/\/|\/Users\/|example\.invalid)/.test(s),where)
 }
-for(const folder of ['public/src','public/src/solutions','public/src/products','public/data','scripts']){
+for(const folder of ['public/src','public/src/show','public/src/solutions','public/src/products','public/data','scripts']){
  for(const f of await readdir(url(folder)))if(/\.(?:m?js)$/.test(f)){
   const path=folder+'/'+f,cp=spawnSync(process.execPath,['--check',fileURLToPath(url(path))])
   assert.equal(cp.status,0,String(cp.stderr))
@@ -199,3 +199,4 @@ await import('./enterprise-check.mjs')
 await import('./portfolio-check.mjs')
 await import('./series-check.mjs')
 await import('./intake-check.mjs')
+await import('./show-check.mjs')

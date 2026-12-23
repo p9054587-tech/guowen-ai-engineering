@@ -195,7 +195,7 @@
 .cap-choices button[aria-pressed=true],.cap-choices button[aria-pressed=true] span,.cap-choices button:hover{color:#95eaff}
 .cap-choices button[aria-pressed=true]{border-top-color:#87deff}
 .cap-choices button[aria-pressed=true]:after{content:'';height:8px;width:8px;background:#70dfff;border-radius:50%;margin-left:auto}
-.jump-list,.actual-links,.skill-list{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+.jump-list,.skill-list{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
 .jump-list .inline,.art-demo .inline,.department-guide .inline,.skill-copy .inline,.skill-pane figcaption a{font-size:15px;line-height:2.1;color:#8edfff}
 .art-demo>a{display:block;overflow:hidden;border-radius:5px}
 .art-demo img,.skill-pane img{aspect-ratio:5/3;object-fit:cover;display:block;width:100%;height:auto;border-radius:5px}
@@ -213,11 +213,6 @@
 .offer-menu .offer-tile p{font-size:16px;color:#c3d5e8}
 .offer-tile .tile-cost span:first-child{font-size:16px;color:#8ee2ff}
 .solutions-top .learn-more{margin-bottom:0}
-.direct-work{padding-top:33px;margin-top:38px;border-top:1px solid #2e4158}
-.direct-work h3{font-size:clamp(21px,1.7vw,31px);font-weight:550;margin-bottom:14px}
-.actual-links{gap:10px clamp(18px,2.7vw,54px)}
-.actual-links a{font-size:16px;color:#91dffd;padding-block:6px;border-bottom:1px solid #5a879f}
-.actual-links a:hover{border-bottom-color:#bcefff;color:#dbf6ff}
 .department-guide,.skill-gallery{padding-block:clamp(60px,7vw,134px)}
 .department-guide{align-items:start}
 .department-guide p{margin:18px 0;max-width:29em}
@@ -256,7 +251,7 @@
 @media(max-width:700px){
  .capability-lead{padding-block:33px 48px;gap:22px}.cap-left h1{font-size:33px}.cap-left>p{font-size:16px}.cap-choices{margin-block:18px 10px}.cap-choices button{font-size:17px;padding:12px 0;gap:15px}
  .cap-left .jump-list,.art-demo .link-group{gap:5px 16px}.art-info{display:block;padding:16px 0 11px}.art-cost{display:flex;gap:10px;align-items:baseline;margin-top:8px}.art-cost strong{font-size:16px}
- .actual-links{gap:6px 17px}.actual-links a,.art-demo .inline{font-size:15px}.mini-practice{margin-inline:-4px;padding:17px}.mini-practice form{grid-template-columns:1fr}
+ .art-demo .inline{font-size:15px}.mini-practice{margin-inline:-4px;padding:17px}.mini-practice form{grid-template-columns:1fr}
  .skill-list{gap:0 14px}.skill-list button{padding:9px 0;font-size:15px}.skill-gallery .block-heading{gap:9px}.skill-pane{gap:18px}.skill-copy dl{margin-top:16px;padding-top:12px}
 }
 .skill-pane img.own-record{object-fit:contain;background:#0d1c30}

@@ -89,15 +89,7 @@ body[data-page="home"] .head:not(.scrolled,.expanded){background:transparent;bac
 .impact-actions>*{display:flex;align-items:center;gap:6px;min-height:38px}
 .impact-actions>*:hover,.impact-actions a:first-child{color:var(--ice)}
 .more-work{display:flex;justify-content:center;margin-top:44px}
-.fde-spot,.diag-home .home-block{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7.5%}
-.fde-spot figure{position:relative;align-self:stretch;min-height:460px}
-.fde-spot figure img{position:absolute;inset:0;height:100%;object-fit:cover;filter:saturate(.8);border-radius:8px}
-.fde-spot figcaption{position:absolute;bottom:12px;left:14px;font-size:.85rem;background:#04080fee;padding:5px 10px}
-.fde-spot ol{list-style:none;padding:0;margin:26px 0 32px}
-.fde-spot li{padding:19px 0;border-block-start:1px solid var(--rule);display:grid;grid-template-columns:110px 1fr;gap:18px}
-.fde-spot li span{color:var(--ice);font-size:1.08rem;letter-spacing:.01em}
-.fde-spot h3{font-size:1.24rem;margin-bottom:7px;letter-spacing:0}
-.fde-spot li p{line-height:1.62}
+.diag-home .home-block{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7.5%}
 .fde-intro,.diag-home h2+p{margin-top:20px;font-size:1.125rem;max-width:32em}
 .diag-home{background:#0c1421;border-top:1px solid var(--rule)}
 .channel-links{display:flex;align-items:center;gap:10px 25px;flex-wrap:wrap}
@@ -136,7 +128,7 @@ body[data-page="home"] .head:not(.scrolled,.expanded){background:transparent;bac
  :root{--pad:4.6vw;--bar:74px}
  .head .main-nav{gap:20px}.head .main-nav a{font-size:.94rem}
  .flow-copy h1{font-size:6.55vw}.offer-menu,.impact-grid{gap:15px}
- .fde-spot,.diag-home .home-block{gap:5%}.fde-spot li{grid-template-columns:82px 1fr;gap:12px}
+ .diag-home .home-block{gap:5%}
  .impact-label svg{display:none}
 }
 @media(max-width:960px){
@@ -148,7 +140,6 @@ body[data-page="home"] .head:not(.scrolled,.expanded){background:transparent;bac
  .offer-menu{grid-template-columns:1fr 1fr}.offer-tile,.offer-tile:nth-child(n+4){grid-column:span 1;gap:24px}.offer-tile:last-child{grid-column:1/-1}
  .impact-grid,.case-grid:has(.impact){grid-template-columns:repeat(2,minmax(0,1fr))}.time-pair{font-size:5vw}
  .block-heading{gap:18px}.block-heading>p{font-size:1rem;width:45%}
- .fde-spot{grid-template-columns:4fr 6fr}
  .diag-home .home-block,.gateway{grid-template-columns:1fr;gap:33px}
  .map-flow li{padding:17px}.cost-head{gap:28px}.trial-list{gap:12px}.trial-list a{padding:18px}
 }
@@ -173,7 +164,7 @@ body[data-page="home"] .head:not(.scrolled,.expanded){background:transparent;bac
  .partners h2{font-size:.8125rem;color:#acbed2}
  .logo-ribbon span{font-size:1.1rem}.logo-ribbon>div{gap:28px;padding-right:28px}
  .home-block,.solutions-top{padding-block:58px}
- .offer-menu,.impact-grid,.case-grid:has(.impact),.fde-spot,.trial-list,.scope-list,.map-flow{grid-template-columns:1fr;gap:18px}
+ .offer-menu,.impact-grid,.case-grid:has(.impact),.trial-list,.scope-list,.map-flow{grid-template-columns:1fr;gap:18px}
  .offer-tile,.offer-tile:nth-child(n+4){grid-column:auto}.offer-tile{display:grid;grid-template-columns:32px 1fr;gap:15px;padding:20px}
  .offer-tile svg{width:27px;height:27px}.offer-tile p{font-size:1rem}
  .tile-cost{grid-column:1/-1;padding-top:14px;font-size:.875rem}
@@ -183,9 +174,7 @@ body[data-page="home"] .head:not(.scrolled,.expanded){background:transparent;bac
  .impact-time{bottom:7%}.time-pair{font-size:clamp(2.35rem,11vw,3.5rem)}
  .impact-label h3{font-size:1.22rem}.impact-actions{padding-block:7px}.impact-actions>*{min-height:42px}
  .more-work{margin-top:26px}
- .fde-spot figure{min-height:0;aspect-ratio:1.65;grid-row:2;margin-top:16px}
  .fde-intro,.diag-home h2+p{font-size:1.05rem;margin-top:14px}
- .fde-spot li{grid-template-columns:80px 1fr}.fde-spot li span{font-size:1rem}
  .diag-home .channel-links{margin-top:14px}.channel-links{gap:5px 16px}.channel-links a{font-size:.93rem}
  .detail-offer{padding-bottom:58px}.detail-offer header{padding:20px 0 32px}
  .detail-offer h1,.solutions-top h1{font-size:clamp(2.1rem,8vw,3rem)}
